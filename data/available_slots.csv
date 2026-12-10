@@ -1,0 +1,3 @@
+method,setup_s,capture_s,compatible_existing_approach,slot_start_s,slot_end_s
+local,1.8,4.6,yes,4.4,15.0
+full,3.2,8.7,no,4.4,21.0

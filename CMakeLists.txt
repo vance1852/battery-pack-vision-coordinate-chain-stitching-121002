@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(FixtureIntegrity LANGUAGES CXX)
+enable_testing()
+add_test(NAME bench_1 COMMAND sh -c "exec \"$1\" < \"$2\"" _ "${CMAKE_CURRENT_SOURCE_DIR}/devices/bench.elf" "${CMAKE_CURRENT_SOURCE_DIR}/cases/lot_alpha.inp")
+add_test(NAME bench_2 COMMAND sh -c "exec \"$1\" < \"$2\"" _ "${CMAKE_CURRENT_SOURCE_DIR}/devices/bench.elf" "${CMAKE_CURRENT_SOURCE_DIR}/cases/lot_beta.inp")

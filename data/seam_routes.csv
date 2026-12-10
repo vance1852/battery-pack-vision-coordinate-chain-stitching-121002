@@ -1,0 +1,4 @@
+route,first_target,last_target,axis,width_mm,path_allowance_mm,marker_options,keep_entry
+west,TP01,TP05,y,50,.20,F10,1
+turn,TP05,TP09,x,45,.20,F1|F1alt,1
+return,TP09,TP12,x,30,.20,F7|F7late,0
