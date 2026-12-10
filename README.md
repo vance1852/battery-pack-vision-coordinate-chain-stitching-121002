@@ -5,3 +5,6 @@
 `observed_fiducials.csv` 的每行记录某幅标志可能出现的像面区间、证据出现的相对秒数和适用范围。观测为晚到时，当前工单已经使用的模板有效范围不能因它被无条件扩大。`live_trays.csv` 给已开始与下次进入的两份任务，只有任务允许的过渡区能恢复到部分教点。`seam_routes.csv` 给曲段使用的实际重叠范围、可接受的候选组和需要保留的入口。`available_slots.csv` 给同一工位的换图、局部恢复时间与下一来件允许错开量。
 
 `devices/bench.elf` 由实验室合成模拟器构建，只读取本地标准输入，在 Linux x86-64 上运行。随仓库的 Dockerfile 提供 Debian 12、GDB 13.1、CMake 和编译器。可在兼容 Linux 上运行 CMake 后用 CTest 检查来件是否能被原模拟器接受。这两个检查执行的是台架 ELF 的正常输入回放。
+
+
+`combinations/strips.csv` 的四个控制点是工位传来的三次 Bézier 轨迹的公开契约，首尾点使用相应视野的实际坐标。`delayed_markers.csv` 是可相容位置范围、发生和送到时点。`route_state.csv` 给下道任务在同一走向已有路段、允许的转接余量与截止。场内工作范围是坐标面内移动，被占的曲段承诺贯穿整个区间，不只约束两头。
