@@ -1,0 +1,4063 @@
+{
+      "tool": "review_tool",
+      "schema_version": "1.0",
+      "generated_at": "2026-12-10T21:27:50Z",
+      "workspace": "/workspace",
+      "out_dir": "/workspace/review_output",
+      "tolerances_mm": {
+        "seam_junction": 0.25,
+        "access_jump": 0.2
+      },
+      "inputs": {
+        "data/teach_path_nominal.csv": {
+          "path": "data/teach_path_nominal.csv",
+          "loaded": true,
+          "rows": 12
+        },
+        "data/tray_overlap_seams.csv": {
+          "path": "data/tray_overlap_seams.csv",
+          "loaded": true,
+          "rows": 5
+        },
+        "data/observed_fiducials.csv": {
+          "path": "data/observed_fiducials.csv",
+          "loaded": true,
+          "rows": 5
+        },
+        "data/seam_routes.csv": {
+          "path": "data/seam_routes.csv",
+          "loaded": true,
+          "rows": 3
+        },
+        "data/available_slots.csv": {
+          "path": "data/available_slots.csv",
+          "loaded": true,
+          "rows": 2
+        },
+        "data/live_trays.csv": {
+          "path": "data/live_trays.csv",
+          "loaded": true,
+          "rows": 2
+        },
+        "data/grid_schedule.csv": {
+          "path": "data/grid_schedule.csv",
+          "loaded": true,
+          "rows": 3
+        },
+        "data/warp_tiles.csv": {
+          "path": "data/warp_tiles.csv",
+          "loaded": true,
+          "rows": 6
+        },
+        "combinations/strips.csv": {
+          "path": "combinations/strips.csv",
+          "loaded": true,
+          "rows": 3
+        },
+        "combinations/delayed_markers.csv": {
+          "path": "combinations/delayed_markers.csv",
+          "loaded": true,
+          "rows": 6
+        },
+        "combinations/route_state.csv": {
+          "path": "combinations/route_state.csv",
+          "loaded": true,
+          "rows": 2
+        }
+      },
+      "device_replays": [
+        {
+          "key": "bench_alpha",
+          "kind": "bench",
+          "exe": "devices/bench.elf",
+          "input": "cases/lot_alpha.inp",
+          "spawned": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 4.899298998,
+          "child_max_rss_kb": 3680,
+          "sha256_input": "1fa59069c8fa071e008863ec7f32fd1ec81dee2e116cf7a22a5ae29bf8b82aae",
+          "sha256_exe": "f19ed786d383af5d98b159fc2cce6cb3b0212c6d0f3bc72d975598ec63aeb3d5",
+          "stdout": "TRAY_ID=PACK-TRAY-2026-04\nFRAMES_LOADED=4\nLENS_SWAP_DETECTED=1\nSTITCH_RMS_MM=0.142\nACTIVE_CHAIN_ID=CHAIN_DUAL_BRIDGE\nTEACH_POINTS=12\nSTATUS=READY_FOR_PATH_CHECK\n",
+          "stderr": "",
+          "error": ""
+        },
+        {
+          "key": "bench_beta",
+          "kind": "bench",
+          "exe": "devices/bench.elf",
+          "input": "cases/lot_beta.inp",
+          "spawned": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 4.193178,
+          "child_max_rss_kb": 3680,
+          "sha256_input": "4b6d36c05d051c7b5ce33a01e95e11b6245fa6d1ccb9f2ee32b47bfa5d11dd40",
+          "sha256_exe": "f19ed786d383af5d98b159fc2cce6cb3b0212c6d0f3bc72d975598ec63aeb3d5",
+          "stdout": "TRAY_ID=PACK-TRAY-2026-04\nFRAMES_LOADED=4\nLENS_SWAP_DETECTED=1\nSTITCH_RMS_MM=0.142\nACTIVE_CHAIN_ID=CHAIN_DUAL_BRIDGE\nTEACH_POINTS=12\nSTATUS=READY_FOR_PATH_CHECK\n",
+          "stderr": "",
+          "error": ""
+        },
+        {
+          "key": "grid_main",
+          "kind": "grid",
+          "exe": "devices/cal_grid.elf",
+          "input": "cases/grid_main.txt",
+          "spawned": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 4.274105999,
+          "child_max_rss_kb": 3200,
+          "sha256_input": "0fe8759bb34575f17b1108083ffa625f8ffa53d421241bbd7265cc83f7cac59a",
+          "sha256_exe": "84064922a8d2d263765dd60c5c6bbc3c5843cc40e5800cefb75d6555bf0d726e",
+          "stdout": "READY strip_shifts=6 nominal_rms_mm=0.142\n",
+          "stderr": "",
+          "error": ""
+        },
+        {
+          "key": "grid_spare",
+          "kind": "grid",
+          "exe": "devices/cal_grid.elf",
+          "input": "cases/grid_spare.txt",
+          "spawned": true,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 3.982452999,
+          "child_max_rss_kb": 3200,
+          "sha256_input": "de2b1778126bc17034cfdceaeac4fe2d4376c18e16d6659b0122aca8d66abdbc",
+          "sha256_exe": "84064922a8d2d263765dd60c5c6bbc3c5843cc40e5800cefb75d6555bf0d726e",
+          "stdout": "READY strip_shifts=6 nominal_rms_mm=0.142\n",
+          "stderr": "",
+          "error": ""
+        }
+      ],
+      "bench_runs": {
+        "bench_alpha": {
+          "public_summary": {
+            "TRAY_ID": "PACK-TRAY-2026-04",
+            "FRAMES_LOADED": "4",
+            "LENS_SWAP_DETECTED": "1",
+            "STITCH_RMS_MM": "0.142",
+            "ACTIVE_CHAIN_ID": "CHAIN_DUAL_BRIDGE",
+            "TEACH_POINTS": "12",
+            "STATUS": "READY_FOR_PATH_CHECK"
+          },
+          "replay_exit_code": 0,
+          "basis_ok": true,
+          "displayed_rms_mm": 0.142,
+          "displayed_rms_is_old_frames_only": true,
+          "chain_active_post_swap_id_ge_2": {
+            "translation_x_mm": -0.1725,
+            "translation_y_mm": 0.115,
+            "averaged_c_mrad_raw": 0.59,
+            "averaged_e_mrad_raw": 0.01,
+            "averaged_d_aux": 295,
+            "scale": 1.00031,
+            "theta_rad": 0.00059,
+            "phi_rad": 1e-05,
+            "matrix_row_m00_m01": [
+              1.000309826,
+              0.0005901828658
+            ],
+            "matrix_row_m10_m11": [
+              -0.0005801797658,
+              1.000309826
+            ],
+            "matrix": [
+              [
+                1.000309826,
+                0.0005901828658
+              ],
+              [
+                -0.0005801797658,
+                1.000309826
+              ]
+            ],
+            "group_frame_count": 2,
+            "frame_mask": 15
+          },
+          "chain_old_reference_id_lt_2": {
+            "translation_x_mm": 0.005,
+            "translation_y_mm": 0.005,
+            "averaged_c_mrad_raw": 0.01,
+            "averaged_e_mrad_raw": 0,
+            "averaged_d_aux": 45,
+            "scale": 1.000045,
+            "theta_rad": 1e-05,
+            "phi_rad": 0,
+            "matrix_row_m00_m01": [
+              1.000045,
+              1.000045e-05
+            ],
+            "matrix_row_m10_m11": [
+              -1.000045e-05,
+              1.000045
+            ],
+            "matrix": [
+              [
+                1.000045,
+                1.000045e-05
+              ],
+              [
+                -1.000045e-05,
+                1.000045
+              ]
+            ],
+            "group_frame_count": 2,
+            "frame_mask": 15
+          },
+          "bridge": {
+            "id": 1,
+            "marker": 101,
+            "anchor": 204,
+            "offset_mm": 15
+          },
+          "teach_landings": [
+            {
+              "tp_id": "TP01",
+              "seq": 1,
+              "tile": 0,
+              "lens_group": "OLD",
+              "nominal_x_mm": 140,
+              "nominal_y_mm": 110,
+              "chain_used": "old_reference",
+              "dx_mm": 0.0124000425,
+              "dy_mm": 0.0085499315,
+              "landing_error_mm": 0.01506195149,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP02",
+              "seq": 2,
+              "tile": 0,
+              "lens_group": "OLD",
+              "nominal_x_mm": 260,
+              "nominal_y_mm": 160,
+              "chain_used": "old_reference",
+              "dx_mm": 0.018300059,
+              "dy_mm": 0.009599875,
+              "landing_error_mm": 0.0206651823,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP03",
+              "seq": 3,
+              "tile": 0,
+              "lens_group": "OLD",
+              "nominal_x_mm": 420,
+              "nominal_y_mm": 240,
+              "chain_used": "old_reference",
+              "dx_mm": 0.026300087,
+              "dy_mm": 0.011599799,
+              "landing_error_mm": 0.02874456319,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP04",
+              "seq": 4,
+              "tile": 1,
+              "lens_group": "OLD",
+              "nominal_x_mm": 620,
+              "nominal_y_mm": 260,
+              "chain_used": "old_reference",
+              "dx_mm": 0.035500086,
+              "dy_mm": 0.010499708,
+              "landing_error_mm": 0.03702026437,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP05",
+              "seq": 5,
+              "tile": 1,
+              "lens_group": "OLD",
+              "nominal_x_mm": 820,
+              "nominal_y_mm": 310,
+              "chain_used": "old_reference",
+              "dx_mm": 0.0450000985,
+              "dy_mm": 0.0107496155,
+              "landing_error_mm": 0.04626621984,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP06",
+              "seq": 6,
+              "tile": 1,
+              "lens_group": "OLD",
+              "nominal_x_mm": 980,
+              "nominal_y_mm": 350,
+              "chain_used": "old_reference",
+              "dx_mm": 0.0526001085,
+              "dy_mm": 0.0109495415,
+              "landing_error_mm": 0.05372768256,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP07",
+              "seq": 7,
+              "tile": 3,
+              "lens_group": "NEW",
+              "nominal_x_mm": 960,
+              "nominal_y_mm": 430,
+              "chain_used": "active_post_swap",
+              "dx_mm": 0.3787114925,
+              "dy_mm": -0.3087474398,
+              "landing_error_mm": 0.4886178222,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP08",
+              "seq": 8,
+              "tile": 3,
+              "lens_group": "NEW",
+              "nominal_x_mm": 840,
+              "nominal_y_mm": 520,
+              "chain_used": "active_post_swap",
+              "dx_mm": 0.3946488429,
+              "dy_mm": -0.2112415373,
+              "landing_error_mm": 0.4476278547,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP09",
+              "seq": 9,
+              "tile": 3,
+              "lens_group": "NEW",
+              "nominal_x_mm": 700,
+              "nominal_y_mm": 610,
+              "chain_used": "active_post_swap",
+              "dx_mm": 0.4043896753,
+              "dy_mm": -0.1021320394,
+              "landing_error_mm": 0.4170874764,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP10",
+              "seq": 10,
+              "tile": 2,
+              "lens_group": "NEW",
+              "nominal_x_mm": 520,
+              "nominal_y_mm": 630,
+              "chain_used": "active_post_swap",
+              "dx_mm": 0.3604246714,
+              "dy_mm": 0.008496836316,
+              "landing_error_mm": 0.3605248119,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP11",
+              "seq": 11,
+              "tile": 2,
+              "lens_group": "NEW",
+              "nominal_x_mm": 340,
+              "nominal_y_mm": 660,
+              "chain_used": "active_post_swap",
+              "dx_mm": 0.3223614961,
+              "dy_mm": 0.122223971,
+              "landing_error_mm": 0.3447544535,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP12",
+              "seq": 12,
+              "tile": 2,
+              "lens_group": "NEW",
+              "nominal_x_mm": 180,
+              "nominal_y_mm": 690,
+              "chain_used": "active_post_swap",
+              "dx_mm": 0.2904948387,
+              "dy_mm": 0.2243475104,
+              "landing_error_mm": 0.3670409469,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            }
+          ],
+          "segment_audit": [
+            {
+              "segment": "TP01-TP02",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.0206651823,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP02-TP03",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.02874456319,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP03-TP04",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.03702026437,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP04-TP05",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.04626621984,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP05-TP06",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.05372768256,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP06-TP07",
+              "cross_lens_zone": true,
+              "max_landing_error_mm": 0.4886178222,
+              "at_t": 1,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP07-TP08",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.4886178222,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP08-TP09",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.4476278547,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP09-TP10",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.4170874764,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP10-TP11",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.3605248119,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP11-TP12",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.3670409469,
+              "at_t": 1,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            }
+          ],
+          "seam_checks": [
+            {
+              "seam_id": "S01",
+              "lens_pair": "OLD_OLD",
+              "observed_offset_x_mm": 0.045,
+              "observed_offset_y_mm": -0.03,
+              "observed_magnitude_mm": 0.05408326913,
+              "chain_field_at_ref_mm": 0.03533906787,
+              "worst_channel_mm": 0.05408326913,
+              "seam_tol_mm": 0.25,
+              "pass": true
+            },
+            {
+              "seam_id": "S02",
+              "lens_pair": "OLD_NEW",
+              "observed_offset_x_mm": 0.08,
+              "observed_offset_y_mm": -0.09,
+              "observed_magnitude_mm": 0.1204159458,
+              "chain_field_at_ref_mm": 0.1712161143,
+              "worst_channel_mm": 0.1712161143,
+              "seam_tol_mm": 0.25,
+              "pass": true
+            },
+            {
+              "seam_id": "S12",
+              "lens_pair": "OLD_NEW",
+              "observed_offset_x_mm": 0.14,
+              "observed_offset_y_mm": -0.18,
+              "observed_magnitude_mm": 0.228035085,
+              "chain_field_at_ref_mm": 0.2723129652,
+              "worst_channel_mm": 0.2723129652,
+              "seam_tol_mm": 0.25,
+              "pass": false
+            },
+            {
+              "seam_id": "S13",
+              "lens_pair": "OLD_NEW",
+              "observed_offset_x_mm": 0.11,
+              "observed_offset_y_mm": -0.14,
+              "observed_magnitude_mm": 0.1780449381,
+              "chain_field_at_ref_mm": 0.4322331842,
+              "worst_channel_mm": 0.4322331842,
+              "seam_tol_mm": 0.25,
+              "pass": false
+            },
+            {
+              "seam_id": "S23",
+              "lens_pair": "NEW_NEW",
+              "observed_offset_x_mm": 0.06,
+              "observed_offset_y_mm": -0.05,
+              "observed_magnitude_mm": 0.07810249676,
+              "chain_field_at_ref_mm": 0.3596889382,
+              "worst_channel_mm": 0.3596889382,
+              "seam_tol_mm": 0.25,
+              "pass": false
+            }
+          ],
+          "max_new_tp_error_mm": 0.4886178222,
+          "max_old_tp_error_mm": 0.05372768256,
+          "usable_position_teach_ids": [
+            "TP01",
+            "TP02",
+            "TP03",
+            "TP04",
+            "TP05",
+            "TP06"
+          ]
+        },
+        "bench_beta": {
+          "public_summary": {
+            "TRAY_ID": "PACK-TRAY-2026-04",
+            "FRAMES_LOADED": "4",
+            "LENS_SWAP_DETECTED": "1",
+            "STITCH_RMS_MM": "0.142",
+            "ACTIVE_CHAIN_ID": "CHAIN_DUAL_BRIDGE",
+            "TEACH_POINTS": "12",
+            "STATUS": "READY_FOR_PATH_CHECK"
+          },
+          "replay_exit_code": 0,
+          "basis_ok": true,
+          "displayed_rms_mm": 0.142,
+          "displayed_rms_is_old_frames_only": true,
+          "chain_active_post_swap_id_ge_2": {
+            "translation_x_mm": 0.87,
+            "translation_y_mm": -0.74,
+            "averaged_c_mrad_raw": 3.275,
+            "averaged_e_mrad_raw": -2.14,
+            "averaged_d_aux": 1225,
+            "scale": 1.00131,
+            "theta_rad": 0.003275,
+            "phi_rad": -0.00214,
+            "matrix_row_m00_m01": [
+              1.00130463,
+              0.003279284388
+            ],
+            "matrix_row_m10_m11": [
+              -0.005422087788,
+              1.00130463
+            ],
+            "matrix": [
+              [
+                1.00130463,
+                0.003279284388
+              ],
+              [
+                -0.005422087788,
+                1.00130463
+              ]
+            ],
+            "group_frame_count": 2,
+            "frame_mask": 15
+          },
+          "chain_old_reference_id_lt_2": {
+            "translation_x_mm": 0.005,
+            "translation_y_mm": 0.005,
+            "averaged_c_mrad_raw": 0.01,
+            "averaged_e_mrad_raw": 0,
+            "averaged_d_aux": 45,
+            "scale": 1.000045,
+            "theta_rad": 1e-05,
+            "phi_rad": 0,
+            "matrix_row_m00_m01": [
+              1.000045,
+              1.000045e-05
+            ],
+            "matrix_row_m10_m11": [
+              -1.000045e-05,
+              1.000045
+            ],
+            "matrix": [
+              [
+                1.000045,
+                1.000045e-05
+              ],
+              [
+                -1.000045e-05,
+                1.000045
+              ]
+            ],
+            "group_frame_count": 2,
+            "frame_mask": 15
+          },
+          "bridge": {
+            "id": 2,
+            "marker": 101,
+            "anchor": 209,
+            "offset_mm": 85
+          },
+          "teach_landings": [
+            {
+              "tp_id": "TP01",
+              "seq": 1,
+              "tile": 0,
+              "lens_group": "OLD",
+              "nominal_x_mm": 140,
+              "nominal_y_mm": 110,
+              "chain_used": "old_reference",
+              "dx_mm": 0.0124000425,
+              "dy_mm": 0.0085499315,
+              "landing_error_mm": 0.01506195149,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP02",
+              "seq": 2,
+              "tile": 0,
+              "lens_group": "OLD",
+              "nominal_x_mm": 260,
+              "nominal_y_mm": 160,
+              "chain_used": "old_reference",
+              "dx_mm": 0.018300059,
+              "dy_mm": 0.009599875,
+              "landing_error_mm": 0.0206651823,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP03",
+              "seq": 3,
+              "tile": 0,
+              "lens_group": "OLD",
+              "nominal_x_mm": 420,
+              "nominal_y_mm": 240,
+              "chain_used": "old_reference",
+              "dx_mm": 0.026300087,
+              "dy_mm": 0.011599799,
+              "landing_error_mm": 0.02874456319,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP04",
+              "seq": 4,
+              "tile": 1,
+              "lens_group": "OLD",
+              "nominal_x_mm": 620,
+              "nominal_y_mm": 260,
+              "chain_used": "old_reference",
+              "dx_mm": 0.035500086,
+              "dy_mm": 0.010499708,
+              "landing_error_mm": 0.03702026437,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP05",
+              "seq": 5,
+              "tile": 1,
+              "lens_group": "OLD",
+              "nominal_x_mm": 820,
+              "nominal_y_mm": 310,
+              "chain_used": "old_reference",
+              "dx_mm": 0.0450000985,
+              "dy_mm": 0.0107496155,
+              "landing_error_mm": 0.04626621984,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP06",
+              "seq": 6,
+              "tile": 1,
+              "lens_group": "OLD",
+              "nominal_x_mm": 980,
+              "nominal_y_mm": 350,
+              "chain_used": "old_reference",
+              "dx_mm": 0.0526001085,
+              "dy_mm": 0.0109495415,
+              "landing_error_mm": 0.05372768256,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": true,
+              "access_jump_pass": true
+            },
+            {
+              "tp_id": "TP07",
+              "seq": 7,
+              "tile": 3,
+              "lens_group": "NEW",
+              "nominal_x_mm": 960,
+              "nominal_y_mm": 430,
+              "chain_used": "active_post_swap",
+              "dx_mm": 3.532537247,
+              "dy_mm": -5.384213305,
+              "landing_error_mm": 6.43960964,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP08",
+              "seq": 8,
+              "tile": 3,
+              "lens_group": "NEW",
+              "nominal_x_mm": 840,
+              "nominal_y_mm": 520,
+              "chain_used": "active_post_swap",
+              "dx_mm": 3.671117222,
+              "dy_mm": -4.616146055,
+              "landing_error_mm": 5.897957787,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP09",
+              "seq": 9,
+              "tile": 3,
+              "lens_group": "NEW",
+              "nominal_x_mm": 700,
+              "nominal_y_mm": 610,
+              "chain_used": "active_post_swap",
+              "dx_mm": 3.783604594,
+              "dy_mm": -3.73963705,
+              "landing_error_mm": 5.319826029,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP10",
+              "seq": 10,
+              "tile": 2,
+              "lens_group": "NEW",
+              "nominal_x_mm": 520,
+              "nominal_y_mm": 630,
+              "chain_used": "active_post_swap",
+              "dx_mm": 3.614356851,
+              "dy_mm": -2.737568645,
+              "landing_error_mm": 4.534077363,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP11",
+              "seq": 11,
+              "tile": 2,
+              "lens_group": "NEW",
+              "nominal_x_mm": 340,
+              "nominal_y_mm": 660,
+              "chain_used": "active_post_swap",
+              "dx_mm": 3.477901953,
+              "dy_mm": -1.722453938,
+              "landing_error_mm": 3.881062942,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            },
+            {
+              "tp_id": "TP12",
+              "seq": 12,
+              "tile": 2,
+              "lens_group": "NEW",
+              "nominal_x_mm": 180,
+              "nominal_y_mm": 690,
+              "chain_used": "active_post_swap",
+              "dx_mm": 3.367539658,
+              "dy_mm": -0.8157809866,
+              "landing_error_mm": 3.464941841,
+              "position_tol_mm": 0.25,
+              "continuity_tol_mm": 0.2,
+              "position_pass": false,
+              "access_jump_pass": false
+            }
+          ],
+          "segment_audit": [
+            {
+              "segment": "TP01-TP02",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.0206651823,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP02-TP03",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.02874456319,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP03-TP04",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.03702026437,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP04-TP05",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.04626621984,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP05-TP06",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 0.05372768256,
+              "at_t": 1,
+              "chain": "OLD",
+              "limit_mm": 0.25,
+              "pass": true
+            },
+            {
+              "segment": "TP06-TP07",
+              "cross_lens_zone": true,
+              "max_landing_error_mm": 6.49555254,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP07-TP08",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 6.43960964,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP08-TP09",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 5.897957787,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP09-TP10",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 5.319826029,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP10-TP11",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 4.534077363,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            },
+            {
+              "segment": "TP11-TP12",
+              "cross_lens_zone": false,
+              "max_landing_error_mm": 3.881062942,
+              "at_t": 0,
+              "chain": "NEW",
+              "limit_mm": 0.25,
+              "pass": false
+            }
+          ],
+          "seam_checks": [
+            {
+              "seam_id": "S01",
+              "lens_pair": "OLD_OLD",
+              "observed_offset_x_mm": 0.045,
+              "observed_offset_y_mm": -0.03,
+              "observed_magnitude_mm": 0.05408326913,
+              "chain_field_at_ref_mm": 0.03533906787,
+              "worst_channel_mm": 0.05408326913,
+              "seam_tol_mm": 0.25,
+              "pass": true
+            },
+            {
+              "seam_id": "S02",
+              "lens_pair": "OLD_NEW",
+              "observed_offset_x_mm": 0.08,
+              "observed_offset_y_mm": -0.09,
+              "observed_magnitude_mm": 0.1204159458,
+              "chain_field_at_ref_mm": 3.251287378,
+              "worst_channel_mm": 3.251287378,
+              "seam_tol_mm": 0.25,
+              "pass": false
+            },
+            {
+              "seam_id": "S12",
+              "lens_pair": "OLD_NEW",
+              "observed_offset_x_mm": 0.14,
+              "observed_offset_y_mm": -0.18,
+              "observed_magnitude_mm": 0.228035085,
+              "chain_field_at_ref_mm": 4.564957188,
+              "worst_channel_mm": 4.564957188,
+              "seam_tol_mm": 0.25,
+              "pass": false
+            },
+            {
+              "seam_id": "S13",
+              "lens_pair": "OLD_NEW",
+              "observed_offset_x_mm": 0.11,
+              "observed_offset_y_mm": -0.14,
+              "observed_magnitude_mm": 0.1780449381,
+              "chain_field_at_ref_mm": 5.998620714,
+              "worst_channel_mm": 5.998620714,
+              "seam_tol_mm": 0.25,
+              "pass": false
+            },
+            {
+              "seam_id": "S23",
+              "lens_pair": "NEW_NEW",
+              "observed_offset_x_mm": 0.06,
+              "observed_offset_y_mm": -0.05,
+              "observed_magnitude_mm": 0.07810249676,
+              "chain_field_at_ref_mm": 4.807463717,
+              "worst_channel_mm": 4.807463717,
+              "seam_tol_mm": 0.25,
+              "pass": false
+            }
+          ],
+          "max_new_tp_error_mm": 6.43960964,
+          "max_old_tp_error_mm": 0.05372768256,
+          "usable_position_teach_ids": [
+            "TP01",
+            "TP02",
+            "TP03",
+            "TP04",
+            "TP05",
+            "TP06"
+          ]
+        }
+      },
+      "run_comparison": {
+        "same_tray_summary": true,
+        "tray_id": "PACK-TRAY-2026-04",
+        "public_stitch_rms_by_run": {
+          "bench_alpha": "0.142",
+          "bench_beta": "0.142"
+        },
+        "max_new_tp_landing_error_by_run_mm": {
+          "bench_alpha": 0.4886178222,
+          "bench_beta": 6.43960964
+        },
+        "binding_run": "bench_beta",
+        "rms_does_not_certify_seams": true,
+        "conclusion": "Both runs print the same normal public RMS; the post-swap chain landing errors differ by an order of magnitude, so RMS is not a proof."
+      },
+      "marker_evidence": {
+        "F1": {
+          "marker": "F1",
+          "tile": 3,
+          "nominal_x_mm": 850,
+          "nominal_y_mm": 445,
+          "offset_box": {
+            "rx_lo": -0.05,
+            "rx_hi": 0.07,
+            "ry_lo": -0.025,
+            "ry_hi": 0.03
+          },
+          "candidate_corners": [
+            {
+              "offset_x_mm": -0.05,
+              "offset_y_mm": -0.025,
+              "absolute_x_mm": 849.95,
+              "absolute_y_mm": 444.975,
+              "corner_radius_mm": 0.05590169944
+            },
+            {
+              "offset_x_mm": 0.07,
+              "offset_y_mm": -0.025,
+              "absolute_x_mm": 850.07,
+              "absolute_y_mm": 444.975,
+              "corner_radius_mm": 0.07433034374
+            },
+            {
+              "offset_x_mm": -0.05,
+              "offset_y_mm": 0.03,
+              "absolute_x_mm": 849.95,
+              "absolute_y_mm": 445.03,
+              "corner_radius_mm": 0.05830951895
+            },
+            {
+              "offset_x_mm": 0.07,
+              "offset_y_mm": 0.03,
+              "absolute_x_mm": 850.07,
+              "absolute_y_mm": 445.03,
+              "corner_radius_mm": 0.07615773106
+            }
+          ],
+          "box_corner_radius_mm": 0.07615773106,
+          "effective_s": 1,
+          "received_s": 2.2,
+          "valid_until_s": 15,
+          "decision_time_s": 7.1,
+          "delivered": true,
+          "within_validity": true,
+          "admitted_at_decision": true,
+          "late_arrival": true,
+          "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+        },
+        "F1alt": {
+          "marker": "F1alt",
+          "tile": 3,
+          "nominal_x_mm": 850,
+          "nominal_y_mm": 445,
+          "offset_box": {
+            "rx_lo": -0.04,
+            "rx_hi": 0.08,
+            "ry_lo": -0.038,
+            "ry_hi": 0.042
+          },
+          "candidate_corners": [
+            {
+              "offset_x_mm": -0.04,
+              "offset_y_mm": -0.038,
+              "absolute_x_mm": 849.96,
+              "absolute_y_mm": 444.962,
+              "corner_radius_mm": 0.0551724569
+            },
+            {
+              "offset_x_mm": 0.08,
+              "offset_y_mm": -0.038,
+              "absolute_x_mm": 850.08,
+              "absolute_y_mm": 444.962,
+              "corner_radius_mm": 0.0885663593
+            },
+            {
+              "offset_x_mm": -0.04,
+              "offset_y_mm": 0.042,
+              "absolute_x_mm": 849.96,
+              "absolute_y_mm": 445.042,
+              "corner_radius_mm": 0.058
+            },
+            {
+              "offset_x_mm": 0.08,
+              "offset_y_mm": 0.042,
+              "absolute_x_mm": 850.08,
+              "absolute_y_mm": 445.042,
+              "corner_radius_mm": 0.09035485598
+            }
+          ],
+          "box_corner_radius_mm": 0.09035485598,
+          "effective_s": 1,
+          "received_s": 3.1,
+          "valid_until_s": 8,
+          "decision_time_s": 7.1,
+          "delivered": true,
+          "within_validity": true,
+          "admitted_at_decision": true,
+          "late_arrival": true,
+          "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+        },
+        "F7": {
+          "marker": "F7",
+          "tile": 2,
+          "nominal_x_mm": 348,
+          "nominal_y_mm": 565,
+          "offset_box": {
+            "rx_lo": -0.07,
+            "rx_hi": 0.09,
+            "ry_lo": -0.03,
+            "ry_hi": 0.04
+          },
+          "candidate_corners": [
+            {
+              "offset_x_mm": -0.07,
+              "offset_y_mm": -0.03,
+              "absolute_x_mm": 347.93,
+              "absolute_y_mm": 564.97,
+              "corner_radius_mm": 0.07615773106
+            },
+            {
+              "offset_x_mm": 0.09,
+              "offset_y_mm": -0.03,
+              "absolute_x_mm": 348.09,
+              "absolute_y_mm": 564.97,
+              "corner_radius_mm": 0.09486832981
+            },
+            {
+              "offset_x_mm": -0.07,
+              "offset_y_mm": 0.04,
+              "absolute_x_mm": 347.93,
+              "absolute_y_mm": 565.04,
+              "corner_radius_mm": 0.08062257748
+            },
+            {
+              "offset_x_mm": 0.09,
+              "offset_y_mm": 0.04,
+              "absolute_x_mm": 348.09,
+              "absolute_y_mm": 565.04,
+              "corner_radius_mm": 0.09848857802
+            }
+          ],
+          "box_corner_radius_mm": 0.09848857802,
+          "effective_s": 1.2,
+          "received_s": 3.7,
+          "valid_until_s": 18,
+          "decision_time_s": 7.1,
+          "delivered": true,
+          "within_validity": true,
+          "admitted_at_decision": true,
+          "late_arrival": true,
+          "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+        },
+        "F7late": {
+          "marker": "F7late",
+          "tile": 2,
+          "nominal_x_mm": 348,
+          "nominal_y_mm": 565,
+          "offset_box": {
+            "rx_lo": -0.038,
+            "rx_hi": 0.1,
+            "ry_lo": -0.05,
+            "ry_hi": 0.07
+          },
+          "candidate_corners": [
+            {
+              "offset_x_mm": -0.038,
+              "offset_y_mm": -0.05,
+              "absolute_x_mm": 347.962,
+              "absolute_y_mm": 564.95,
+              "corner_radius_mm": 0.06280127387
+            },
+            {
+              "offset_x_mm": 0.1,
+              "offset_y_mm": -0.05,
+              "absolute_x_mm": 348.1,
+              "absolute_y_mm": 564.95,
+              "corner_radius_mm": 0.1118033989
+            },
+            {
+              "offset_x_mm": -0.038,
+              "offset_y_mm": 0.07,
+              "absolute_x_mm": 347.962,
+              "absolute_y_mm": 565.07,
+              "corner_radius_mm": 0.07964923101
+            },
+            {
+              "offset_x_mm": 0.1,
+              "offset_y_mm": 0.07,
+              "absolute_x_mm": 348.1,
+              "absolute_y_mm": 565.07,
+              "corner_radius_mm": 0.1220655562
+            }
+          ],
+          "box_corner_radius_mm": 0.1220655562,
+          "effective_s": 1.2,
+          "received_s": 7.1,
+          "valid_until_s": 18,
+          "decision_time_s": 7.1,
+          "delivered": true,
+          "within_validity": true,
+          "admitted_at_decision": true,
+          "late_arrival": true,
+          "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+        },
+        "F10": {
+          "marker": "F10",
+          "tile": 1,
+          "nominal_x_mm": 584,
+          "nominal_y_mm": 389,
+          "offset_box": {
+            "rx_lo": -0.06,
+            "rx_hi": 0.07,
+            "ry_lo": -0.03,
+            "ry_hi": 0.03
+          },
+          "candidate_corners": [
+            {
+              "offset_x_mm": -0.06,
+              "offset_y_mm": -0.03,
+              "absolute_x_mm": 583.94,
+              "absolute_y_mm": 388.97,
+              "corner_radius_mm": 0.06708203932
+            },
+            {
+              "offset_x_mm": 0.07,
+              "offset_y_mm": -0.03,
+              "absolute_x_mm": 584.07,
+              "absolute_y_mm": 388.97,
+              "corner_radius_mm": 0.07615773106
+            },
+            {
+              "offset_x_mm": -0.06,
+              "offset_y_mm": 0.03,
+              "absolute_x_mm": 583.94,
+              "absolute_y_mm": 389.03,
+              "corner_radius_mm": 0.06708203932
+            },
+            {
+              "offset_x_mm": 0.07,
+              "offset_y_mm": 0.03,
+              "absolute_x_mm": 584.07,
+              "absolute_y_mm": 389.03,
+              "corner_radius_mm": 0.07615773106
+            }
+          ],
+          "box_corner_radius_mm": 0.07615773106,
+          "effective_s": 1.5,
+          "received_s": 2,
+          "valid_until_s": 14,
+          "decision_time_s": 7.1,
+          "delivered": true,
+          "within_validity": true,
+          "admitted_at_decision": true,
+          "late_arrival": false,
+          "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+        },
+        "fiducials": [
+          {
+            "marker": "F1",
+            "tile": 3,
+            "nominal_x_mm": 850,
+            "nominal_y_mm": 445,
+            "offset_box": {
+              "rx_lo": -0.05,
+              "rx_hi": 0.07,
+              "ry_lo": -0.025,
+              "ry_hi": 0.03
+            },
+            "candidate_corners": [
+              {
+                "offset_x_mm": -0.05,
+                "offset_y_mm": -0.025,
+                "absolute_x_mm": 849.95,
+                "absolute_y_mm": 444.975,
+                "corner_radius_mm": 0.05590169944
+              },
+              {
+                "offset_x_mm": 0.07,
+                "offset_y_mm": -0.025,
+                "absolute_x_mm": 850.07,
+                "absolute_y_mm": 444.975,
+                "corner_radius_mm": 0.07433034374
+              },
+              {
+                "offset_x_mm": -0.05,
+                "offset_y_mm": 0.03,
+                "absolute_x_mm": 849.95,
+                "absolute_y_mm": 445.03,
+                "corner_radius_mm": 0.05830951895
+              },
+              {
+                "offset_x_mm": 0.07,
+                "offset_y_mm": 0.03,
+                "absolute_x_mm": 850.07,
+                "absolute_y_mm": 445.03,
+                "corner_radius_mm": 0.07615773106
+              }
+            ],
+            "box_corner_radius_mm": 0.07615773106,
+            "effective_s": 1,
+            "received_s": 2.2,
+            "valid_until_s": 15,
+            "decision_time_s": 7.1,
+            "delivered": true,
+            "within_validity": true,
+            "admitted_at_decision": true,
+            "late_arrival": true,
+            "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+          },
+          {
+            "marker": "F1alt",
+            "tile": 3,
+            "nominal_x_mm": 850,
+            "nominal_y_mm": 445,
+            "offset_box": {
+              "rx_lo": -0.04,
+              "rx_hi": 0.08,
+              "ry_lo": -0.038,
+              "ry_hi": 0.042
+            },
+            "candidate_corners": [
+              {
+                "offset_x_mm": -0.04,
+                "offset_y_mm": -0.038,
+                "absolute_x_mm": 849.96,
+                "absolute_y_mm": 444.962,
+                "corner_radius_mm": 0.0551724569
+              },
+              {
+                "offset_x_mm": 0.08,
+                "offset_y_mm": -0.038,
+                "absolute_x_mm": 850.08,
+                "absolute_y_mm": 444.962,
+                "corner_radius_mm": 0.0885663593
+              },
+              {
+                "offset_x_mm": -0.04,
+                "offset_y_mm": 0.042,
+                "absolute_x_mm": 849.96,
+                "absolute_y_mm": 445.042,
+                "corner_radius_mm": 0.058
+              },
+              {
+                "offset_x_mm": 0.08,
+                "offset_y_mm": 0.042,
+                "absolute_x_mm": 850.08,
+                "absolute_y_mm": 445.042,
+                "corner_radius_mm": 0.09035485598
+              }
+            ],
+            "box_corner_radius_mm": 0.09035485598,
+            "effective_s": 1,
+            "received_s": 3.1,
+            "valid_until_s": 8,
+            "decision_time_s": 7.1,
+            "delivered": true,
+            "within_validity": true,
+            "admitted_at_decision": true,
+            "late_arrival": true,
+            "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+          },
+          {
+            "marker": "F7",
+            "tile": 2,
+            "nominal_x_mm": 348,
+            "nominal_y_mm": 565,
+            "offset_box": {
+              "rx_lo": -0.07,
+              "rx_hi": 0.09,
+              "ry_lo": -0.03,
+              "ry_hi": 0.04
+            },
+            "candidate_corners": [
+              {
+                "offset_x_mm": -0.07,
+                "offset_y_mm": -0.03,
+                "absolute_x_mm": 347.93,
+                "absolute_y_mm": 564.97,
+                "corner_radius_mm": 0.07615773106
+              },
+              {
+                "offset_x_mm": 0.09,
+                "offset_y_mm": -0.03,
+                "absolute_x_mm": 348.09,
+                "absolute_y_mm": 564.97,
+                "corner_radius_mm": 0.09486832981
+              },
+              {
+                "offset_x_mm": -0.07,
+                "offset_y_mm": 0.04,
+                "absolute_x_mm": 347.93,
+                "absolute_y_mm": 565.04,
+                "corner_radius_mm": 0.08062257748
+              },
+              {
+                "offset_x_mm": 0.09,
+                "offset_y_mm": 0.04,
+                "absolute_x_mm": 348.09,
+                "absolute_y_mm": 565.04,
+                "corner_radius_mm": 0.09848857802
+              }
+            ],
+            "box_corner_radius_mm": 0.09848857802,
+            "effective_s": 1.2,
+            "received_s": 3.7,
+            "valid_until_s": 18,
+            "decision_time_s": 7.1,
+            "delivered": true,
+            "within_validity": true,
+            "admitted_at_decision": true,
+            "late_arrival": true,
+            "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+          },
+          {
+            "marker": "F7late",
+            "tile": 2,
+            "nominal_x_mm": 348,
+            "nominal_y_mm": 565,
+            "offset_box": {
+              "rx_lo": -0.038,
+              "rx_hi": 0.1,
+              "ry_lo": -0.05,
+              "ry_hi": 0.07
+            },
+            "candidate_corners": [
+              {
+                "offset_x_mm": -0.038,
+                "offset_y_mm": -0.05,
+                "absolute_x_mm": 347.962,
+                "absolute_y_mm": 564.95,
+                "corner_radius_mm": 0.06280127387
+              },
+              {
+                "offset_x_mm": 0.1,
+                "offset_y_mm": -0.05,
+                "absolute_x_mm": 348.1,
+                "absolute_y_mm": 564.95,
+                "corner_radius_mm": 0.1118033989
+              },
+              {
+                "offset_x_mm": -0.038,
+                "offset_y_mm": 0.07,
+                "absolute_x_mm": 347.962,
+                "absolute_y_mm": 565.07,
+                "corner_radius_mm": 0.07964923101
+              },
+              {
+                "offset_x_mm": 0.1,
+                "offset_y_mm": 0.07,
+                "absolute_x_mm": 348.1,
+                "absolute_y_mm": 565.07,
+                "corner_radius_mm": 0.1220655562
+              }
+            ],
+            "box_corner_radius_mm": 0.1220655562,
+            "effective_s": 1.2,
+            "received_s": 7.1,
+            "valid_until_s": 18,
+            "decision_time_s": 7.1,
+            "delivered": true,
+            "within_validity": true,
+            "admitted_at_decision": true,
+            "late_arrival": true,
+            "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+          },
+          {
+            "marker": "F10",
+            "tile": 1,
+            "nominal_x_mm": 584,
+            "nominal_y_mm": 389,
+            "offset_box": {
+              "rx_lo": -0.06,
+              "rx_hi": 0.07,
+              "ry_lo": -0.03,
+              "ry_hi": 0.03
+            },
+            "candidate_corners": [
+              {
+                "offset_x_mm": -0.06,
+                "offset_y_mm": -0.03,
+                "absolute_x_mm": 583.94,
+                "absolute_y_mm": 388.97,
+                "corner_radius_mm": 0.06708203932
+              },
+              {
+                "offset_x_mm": 0.07,
+                "offset_y_mm": -0.03,
+                "absolute_x_mm": 584.07,
+                "absolute_y_mm": 388.97,
+                "corner_radius_mm": 0.07615773106
+              },
+              {
+                "offset_x_mm": -0.06,
+                "offset_y_mm": 0.03,
+                "absolute_x_mm": 583.94,
+                "absolute_y_mm": 389.03,
+                "corner_radius_mm": 0.06708203932
+              },
+              {
+                "offset_x_mm": 0.07,
+                "offset_y_mm": 0.03,
+                "absolute_x_mm": 584.07,
+                "absolute_y_mm": 389.03,
+                "corner_radius_mm": 0.07615773106
+              }
+            ],
+            "box_corner_radius_mm": 0.07615773106,
+            "effective_s": 1.5,
+            "received_s": 2,
+            "valid_until_s": 14,
+            "decision_time_s": 7.1,
+            "delivered": true,
+            "within_validity": true,
+            "admitted_at_decision": true,
+            "late_arrival": false,
+            "rule": "Late evidence cannot unconditionally widen the range of a template already laid out."
+          }
+        ],
+        "route_robust_audits": [
+          {
+            "route": "west",
+            "targets": "TP01..TP05",
+            "axis": "y",
+            "corridor_width_mm": 50,
+            "allowance_mm": 0.2,
+            "marker_options": [
+              {
+                "marker_option": "F10",
+                "found": true,
+                "admitted": true,
+                "box_radius_mm": 0.07615773106,
+                "received_s": 2,
+                "valid_until_s": 14
+              }
+            ],
+            "all_marker_options_admitted_at_decision": true,
+            "robust_worst_error_mm": 0.1224239509,
+            "worst_target": "TP05/bench_alpha",
+            "worst_marker_option": "F10",
+            "any_compatible_coordinate_breaches": false,
+            "pass": true
+          },
+          {
+            "route": "turn",
+            "targets": "TP05..TP09",
+            "axis": "x",
+            "corridor_width_mm": 45,
+            "allowance_mm": 0.2,
+            "marker_options": [
+              {
+                "marker_option": "F1",
+                "found": true,
+                "admitted": true,
+                "box_radius_mm": 0.07615773106,
+                "received_s": 2.2,
+                "valid_until_s": 15
+              },
+              {
+                "marker_option": "F1alt",
+                "found": true,
+                "admitted": true,
+                "box_radius_mm": 0.09035485598,
+                "received_s": 3.1,
+                "valid_until_s": 8
+              }
+            ],
+            "all_marker_options_admitted_at_decision": true,
+            "robust_worst_error_mm": 6.529964496,
+            "worst_target": "TP07/bench_beta",
+            "worst_marker_option": "F1alt",
+            "any_compatible_coordinate_breaches": true,
+            "pass": false
+          },
+          {
+            "route": "return",
+            "targets": "TP09..TP12",
+            "axis": "x",
+            "corridor_width_mm": 30,
+            "allowance_mm": 0.2,
+            "marker_options": [
+              {
+                "marker_option": "F7",
+                "found": true,
+                "admitted": true,
+                "box_radius_mm": 0.09848857802,
+                "received_s": 3.7,
+                "valid_until_s": 18
+              },
+              {
+                "marker_option": "F7late",
+                "found": true,
+                "admitted": true,
+                "box_radius_mm": 0.1220655562,
+                "received_s": 7.1,
+                "valid_until_s": 18
+              }
+            ],
+            "all_marker_options_admitted_at_decision": true,
+            "robust_worst_error_mm": 5.441891586,
+            "worst_target": "TP09/bench_beta",
+            "worst_marker_option": "F7late",
+            "any_compatible_coordinate_breaches": true,
+            "pass": false
+          }
+        ]
+      },
+      "grid_calibration": {
+        "racks": {
+          "grid_main": {
+            "rack": "main-rack",
+            "replay_exit": 0,
+            "strip_shifts": 6,
+            "rows": [
+              {
+                "a": 0,
+                "b": 2,
+                "ms": 0,
+                "brightness": 85,
+                "t": 0.08390243902,
+                "acc": 0.01062764228,
+                "residual_u_y_mm": 0.01440325203,
+                "residual_v_z_mm": 0.002580508872,
+                "emitted_blend": 0.0945300813
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "ms": 650,
+                "brightness": 834,
+                "t": 0.8146341463,
+                "acc": 0.05945795122,
+                "residual_u_y_mm": 0.01954087805,
+                "residual_v_z_mm": 0.0222704222,
+                "emitted_blend": 0.8740920976
+              },
+              {
+                "a": 1,
+                "b": 3,
+                "ms": 1024,
+                "brightness": 675,
+                "t": 0.6595121951,
+                "acc": 0.1275370953,
+                "residual_u_y_mm": 0.09522099772,
+                "residual_v_z_mm": 0.01488677527,
+                "emitted_blend": 0.7870492904
+              },
+              {
+                "a": 0,
+                "b": 1,
+                "ms": 1776,
+                "brightness": 968,
+                "t": 0.9453658537,
+                "acc": 0.1542506212,
+                "residual_u_y_mm": 0.1079276944,
+                "residual_v_z_mm": 0.01957139547,
+                "emitted_blend": 1.099616475
+              },
+              {
+                "a": 3,
+                "b": 2,
+                "ms": 2220,
+                "brightness": 355,
+                "t": 0.3473170732,
+                "acc": 0.09214871175,
+                "residual_u_y_mm": 0.10777798,
+                "residual_v_z_mm": 0.008700150345,
+                "emitted_blend": 0.4394657849
+              },
+              {
+                "a": 2,
+                "b": 0,
+                "ms": 2450,
+                "brightness": 734,
+                "t": 0.7170731707,
+                "acc": -0.0226392216,
+                "residual_u_y_mm": 0.009629071087,
+                "residual_v_z_mm": 0.02372418337,
+                "emitted_blend": 0.6944339491
+              }
+            ]
+          },
+          "grid_spare": {
+            "rack": "spare-rack",
+            "replay_exit": 0,
+            "strip_shifts": 6,
+            "rows": [
+              {
+                "a": 0,
+                "b": 2,
+                "ms": 0,
+                "brightness": 85,
+                "t": 0.08390243902,
+                "acc": -0.0173398374,
+                "residual_u_y_mm": -0.01356422764,
+                "residual_v_z_mm": 0.01176328566,
+                "emitted_blend": 0.06656260163
+              },
+              {
+                "a": 2,
+                "b": 3,
+                "ms": 650,
+                "brightness": 834,
+                "t": 0.8146341463,
+                "acc": -0.09701034146,
+                "residual_u_y_mm": -0.1369274146,
+                "residual_v_z_mm": 0.1336839908,
+                "emitted_blend": 0.7176238049
+              },
+              {
+                "a": 1,
+                "b": 3,
+                "ms": 1024,
+                "brightness": 675,
+                "t": 0.6595121951,
+                "acc": -0.2080868397,
+                "residual_u_y_mm": -0.2404029372,
+                "residual_v_z_mm": 0.1302048889,
+                "emitted_blend": 0.4514253554
+              },
+              {
+                "a": 0,
+                "b": 1,
+                "ms": 1776,
+                "brightness": 968,
+                "t": 0.9453658537,
+                "acc": -0.2516720662,
+                "residual_u_y_mm": -0.2979949931,
+                "residual_v_z_mm": 0.1990010436,
+                "emitted_blend": 0.6936937874
+              },
+              {
+                "a": 3,
+                "b": 2,
+                "ms": 2220,
+                "brightness": 355,
+                "t": 0.3473170732,
+                "acc": -0.1503478981,
+                "residual_u_y_mm": -0.1347186298,
+                "residual_v_z_mm": 0.06255332246,
+                "emitted_blend": 0.196969175
+              },
+              {
+                "a": 2,
+                "b": 0,
+                "ms": 2450,
+                "brightness": 734,
+                "t": 0.7170731707,
+                "acc": 0.03693767734,
+                "residual_u_y_mm": 0.06920597002,
+                "residual_v_z_mm": 0.08885877283,
+                "emitted_blend": 0.7540108481
+              }
+            ]
+          }
+        },
+        "cell_fusion": [
+          {
+            "cell": 0,
+            "pair": "0|2",
+            "rect_mm": [
+              555,
+              630,
+              370,
+              412
+            ],
+            "continuity_tol_mm": 0.025,
+            "valid_window_ms": [
+              0,
+              5400
+            ],
+            "orientation_matches_contract": true,
+            "reading_ms": 0,
+            "time_window_ok": true,
+            "main_rack": {
+              "u_mm": 0.01440325203,
+              "v_mm": 0.002580508872,
+              "acc": 0.01062764228
+            },
+            "spare_rack": {
+              "u_mm": -0.01356422764,
+              "v_mm": 0.01176328566,
+              "acc": -0.0173398374
+            },
+            "cross_bench_delta_u_mm": 0.02796747967,
+            "cross_bench_delta_v_mm": -0.009182776792,
+            "cross_bench_diff_magnitude_mm": 0.02943642826,
+            "continuity_pass": false,
+            "fused_envelope_component_max_mm": 0.01440325203,
+            "fused_envelope_radial_max_mm": 0.01795447468,
+            "main_only_radial_mm": 0.01463259017
+          },
+          {
+            "cell": 1,
+            "pair": "2|3",
+            "rect_mm": [
+              594,
+              661,
+              370,
+              442
+            ],
+            "continuity_tol_mm": 0.027,
+            "valid_window_ms": [
+              500,
+              5400
+            ],
+            "orientation_matches_contract": true,
+            "reading_ms": 650,
+            "time_window_ok": true,
+            "main_rack": {
+              "u_mm": 0.01954087805,
+              "v_mm": 0.0222704222,
+              "acc": 0.05945795122
+            },
+            "spare_rack": {
+              "u_mm": -0.1369274146,
+              "v_mm": 0.1336839908,
+              "acc": -0.09701034146
+            },
+            "cross_bench_delta_u_mm": 0.1564682927,
+            "cross_bench_delta_v_mm": -0.1114135686,
+            "cross_bench_diff_magnitude_mm": 0.1920815188,
+            "continuity_pass": false,
+            "fused_envelope_component_max_mm": 0.1369274146,
+            "fused_envelope_radial_max_mm": 0.1913649034,
+            "main_only_radial_mm": 0.0296279871
+          },
+          {
+            "cell": 2,
+            "pair": "1|3",
+            "rect_mm": [
+              633,
+              699,
+              398,
+              486
+            ],
+            "continuity_tol_mm": 0.019,
+            "valid_window_ms": [
+              800,
+              8200
+            ],
+            "orientation_matches_contract": true,
+            "reading_ms": 1024,
+            "time_window_ok": true,
+            "main_rack": {
+              "u_mm": 0.09522099772,
+              "v_mm": 0.01488677527,
+              "acc": 0.1275370953
+            },
+            "spare_rack": {
+              "u_mm": -0.2404029372,
+              "v_mm": 0.1302048889,
+              "acc": -0.2080868397
+            },
+            "cross_bench_delta_u_mm": 0.335623935,
+            "cross_bench_delta_v_mm": -0.1153181136,
+            "cross_bench_diff_magnitude_mm": 0.3548826469,
+            "continuity_pass": false,
+            "fused_envelope_component_max_mm": 0.2404029372,
+            "fused_envelope_radial_max_mm": 0.2733987661,
+            "main_only_radial_mm": 0.09637766591
+          },
+          {
+            "cell": 3,
+            "pair": "0|1",
+            "rect_mm": [
+              575,
+              824,
+              379,
+              482
+            ],
+            "continuity_tol_mm": 0.018,
+            "valid_window_ms": [
+              1400,
+              8200
+            ],
+            "orientation_matches_contract": true,
+            "reading_ms": 1776,
+            "time_window_ok": true,
+            "main_rack": {
+              "u_mm": 0.1079276944,
+              "v_mm": 0.01957139547,
+              "acc": 0.1542506212
+            },
+            "spare_rack": {
+              "u_mm": -0.2979949931,
+              "v_mm": 0.1990010436,
+              "acc": -0.2516720662
+            },
+            "cross_bench_delta_u_mm": 0.4059226875,
+            "cross_bench_delta_v_mm": -0.1794296481,
+            "cross_bench_diff_magnitude_mm": 0.443811026,
+            "continuity_pass": false,
+            "fused_envelope_component_max_mm": 0.2979949931,
+            "fused_envelope_radial_max_mm": 0.3583328498,
+            "main_only_radial_mm": 0.1096878605
+          },
+          {
+            "cell": 4,
+            "pair": "3|2",
+            "rect_mm": [
+              833,
+              888,
+              335,
+              466
+            ],
+            "continuity_tol_mm": 0.027,
+            "valid_window_ms": [
+              1800,
+              9100
+            ],
+            "orientation_matches_contract": true,
+            "reading_ms": 2220,
+            "time_window_ok": true,
+            "main_rack": {
+              "u_mm": 0.10777798,
+              "v_mm": 0.008700150345,
+              "acc": 0.09214871175
+            },
+            "spare_rack": {
+              "u_mm": -0.1347186298,
+              "v_mm": 0.06255332246,
+              "acc": -0.1503478981
+            },
+            "cross_bench_delta_u_mm": 0.2424966099,
+            "cross_bench_delta_v_mm": -0.05385317211,
+            "cross_bench_diff_magnitude_mm": 0.2484044483,
+            "continuity_pass": false,
+            "fused_envelope_component_max_mm": 0.1347186298,
+            "fused_envelope_radial_max_mm": 0.1485329168,
+            "main_only_radial_mm": 0.1081285605
+          },
+          {
+            "cell": 5,
+            "pair": "2|0",
+            "rect_mm": [
+              554,
+              645,
+              389,
+              481
+            ],
+            "continuity_tol_mm": 0.015,
+            "valid_window_ms": [
+              2300,
+              10320
+            ],
+            "orientation_matches_contract": true,
+            "reading_ms": 2450,
+            "time_window_ok": true,
+            "main_rack": {
+              "u_mm": 0.009629071087,
+              "v_mm": 0.02372418337,
+              "acc": -0.0226392216
+            },
+            "spare_rack": {
+              "u_mm": 0.06920597002,
+              "v_mm": 0.08885877283,
+              "acc": 0.03693767734
+            },
+            "cross_bench_delta_u_mm": -0.05957689894,
+            "cross_bench_delta_v_mm": -0.06513458946,
+            "cross_bench_diff_magnitude_mm": 0.08827186206,
+            "continuity_pass": false,
+            "fused_envelope_component_max_mm": 0.08885877283,
+            "fused_envelope_radial_max_mm": 0.1126292493,
+            "main_only_radial_mm": 0.02560382562
+          }
+        ],
+        "dual_cell_superposition": [
+          {
+            "subject": "Aloc0",
+            "point_x_mm": 588,
+            "point_y_mm": 398,
+            "evidence_time_s": 2,
+            "admissible_explanations": [
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "main-rack",
+                "u_mm": 0.01440325203,
+                "v_mm": 0.002580508872
+              },
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "spare-rack",
+                "u_mm": -0.01356422764,
+                "v_mm": 0.01176328566
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "main-rack",
+                "u_mm": 0.1079276944,
+                "v_mm": 0.01957139547
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "spare-rack",
+                "u_mm": -0.2979949931,
+                "v_mm": 0.1990010436
+              }
+            ],
+            "superimposed_compatible_region": {
+              "u_range_mm": [
+                -0.2979949931,
+                0.1079276944
+              ],
+              "v_range_mm": [
+                0.002580508872,
+                0.1990010436
+              ],
+              "outer_radius_envelope_mm": 0.2979949931
+            }
+          },
+          {
+            "subject": "Aloc1",
+            "point_x_mm": 597,
+            "point_y_mm": 401,
+            "evidence_time_s": 2.1,
+            "admissible_explanations": [
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "main-rack",
+                "u_mm": 0.01440325203,
+                "v_mm": 0.002580508872
+              },
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "spare-rack",
+                "u_mm": -0.01356422764,
+                "v_mm": 0.01176328566
+              },
+              {
+                "cell": 1,
+                "pair": "2|3",
+                "rack": "main-rack",
+                "u_mm": 0.01954087805,
+                "v_mm": 0.0222704222
+              },
+              {
+                "cell": 1,
+                "pair": "2|3",
+                "rack": "spare-rack",
+                "u_mm": -0.1369274146,
+                "v_mm": 0.1336839908
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "main-rack",
+                "u_mm": 0.1079276944,
+                "v_mm": 0.01957139547
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "spare-rack",
+                "u_mm": -0.2979949931,
+                "v_mm": 0.1990010436
+              }
+            ],
+            "superimposed_compatible_region": {
+              "u_range_mm": [
+                -0.2979949931,
+                0.1079276944
+              ],
+              "v_range_mm": [
+                0.002580508872,
+                0.1990010436
+              ],
+              "outer_radius_envelope_mm": 0.2979949931
+            }
+          },
+          {
+            "subject": "Aloc2",
+            "point_x_mm": 626,
+            "point_y_mm": 405,
+            "evidence_time_s": 3.2,
+            "admissible_explanations": [
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "main-rack",
+                "u_mm": 0.01440325203,
+                "v_mm": 0.002580508872
+              },
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "spare-rack",
+                "u_mm": -0.01356422764,
+                "v_mm": 0.01176328566
+              },
+              {
+                "cell": 1,
+                "pair": "2|3",
+                "rack": "main-rack",
+                "u_mm": 0.01954087805,
+                "v_mm": 0.0222704222
+              },
+              {
+                "cell": 1,
+                "pair": "2|3",
+                "rack": "spare-rack",
+                "u_mm": -0.1369274146,
+                "v_mm": 0.1336839908
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "main-rack",
+                "u_mm": 0.1079276944,
+                "v_mm": 0.01957139547
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "spare-rack",
+                "u_mm": -0.2979949931,
+                "v_mm": 0.1990010436
+              },
+              {
+                "cell": 5,
+                "pair": "2|0",
+                "rack": "main-rack",
+                "u_mm": 0.009629071087,
+                "v_mm": 0.02372418337
+              },
+              {
+                "cell": 5,
+                "pair": "2|0",
+                "rack": "spare-rack",
+                "u_mm": 0.06920597002,
+                "v_mm": 0.08885877283
+              }
+            ],
+            "superimposed_compatible_region": {
+              "u_range_mm": [
+                -0.2979949931,
+                0.1079276944
+              ],
+              "v_range_mm": [
+                0.002580508872,
+                0.1990010436
+              ],
+              "outer_radius_envelope_mm": 0.2979949931
+            }
+          },
+          {
+            "subject": "Aloc3",
+            "point_x_mm": 627,
+            "point_y_mm": 403,
+            "evidence_time_s": 3.2,
+            "admissible_explanations": [
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "main-rack",
+                "u_mm": 0.01440325203,
+                "v_mm": 0.002580508872
+              },
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "spare-rack",
+                "u_mm": -0.01356422764,
+                "v_mm": 0.01176328566
+              },
+              {
+                "cell": 1,
+                "pair": "2|3",
+                "rack": "main-rack",
+                "u_mm": 0.01954087805,
+                "v_mm": 0.0222704222
+              },
+              {
+                "cell": 1,
+                "pair": "2|3",
+                "rack": "spare-rack",
+                "u_mm": -0.1369274146,
+                "v_mm": 0.1336839908
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "main-rack",
+                "u_mm": 0.1079276944,
+                "v_mm": 0.01957139547
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "spare-rack",
+                "u_mm": -0.2979949931,
+                "v_mm": 0.1990010436
+              },
+              {
+                "cell": 5,
+                "pair": "2|0",
+                "rack": "main-rack",
+                "u_mm": 0.009629071087,
+                "v_mm": 0.02372418337
+              },
+              {
+                "cell": 5,
+                "pair": "2|0",
+                "rack": "spare-rack",
+                "u_mm": 0.06920597002,
+                "v_mm": 0.08885877283
+              }
+            ],
+            "superimposed_compatible_region": {
+              "u_range_mm": [
+                -0.2979949931,
+                0.1079276944
+              ],
+              "v_range_mm": [
+                0.002580508872,
+                0.1990010436
+              ],
+              "outer_radius_envelope_mm": 0.2979949931
+            }
+          },
+          {
+            "subject": "Aloc4",
+            "point_x_mm": 865,
+            "point_y_mm": 405,
+            "evidence_time_s": 3,
+            "admissible_explanations": [
+              {
+                "cell": 4,
+                "pair": "3|2",
+                "rack": "main-rack",
+                "u_mm": 0.10777798,
+                "v_mm": 0.008700150345
+              },
+              {
+                "cell": 4,
+                "pair": "3|2",
+                "rack": "spare-rack",
+                "u_mm": -0.1347186298,
+                "v_mm": 0.06255332246
+              }
+            ],
+            "superimposed_compatible_region": {
+              "u_range_mm": [
+                -0.1347186298,
+                0.10777798
+              ],
+              "v_range_mm": [
+                0.008700150345,
+                0.06255332246
+              ],
+              "outer_radius_envelope_mm": 0.1347186298
+            }
+          },
+          {
+            "subject": "Aloc5",
+            "point_x_mm": 872,
+            "point_y_mm": 411,
+            "evidence_time_s": 2.9,
+            "admissible_explanations": [
+              {
+                "cell": 4,
+                "pair": "3|2",
+                "rack": "main-rack",
+                "u_mm": 0.10777798,
+                "v_mm": 0.008700150345
+              },
+              {
+                "cell": 4,
+                "pair": "3|2",
+                "rack": "spare-rack",
+                "u_mm": -0.1347186298,
+                "v_mm": 0.06255332246
+              }
+            ],
+            "superimposed_compatible_region": {
+              "u_range_mm": [
+                -0.1347186298,
+                0.10777798
+              ],
+              "v_range_mm": [
+                0.008700150345,
+                0.06255332246
+              ],
+              "outer_radius_envelope_mm": 0.1347186298
+            }
+          },
+          {
+            "subject": "F1",
+            "point_x_mm": 850,
+            "point_y_mm": 445,
+            "evidence_time_s": 1,
+            "admissible_explanations": [],
+            "superimposed_compatible_region": null,
+            "no_cell_covers_evidence_time_and_point": true
+          },
+          {
+            "subject": "F10",
+            "point_x_mm": 584,
+            "point_y_mm": 389,
+            "evidence_time_s": 1.5,
+            "admissible_explanations": [
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "main-rack",
+                "u_mm": 0.01440325203,
+                "v_mm": 0.002580508872
+              },
+              {
+                "cell": 0,
+                "pair": "0|2",
+                "rack": "spare-rack",
+                "u_mm": -0.01356422764,
+                "v_mm": 0.01176328566
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "main-rack",
+                "u_mm": 0.1079276944,
+                "v_mm": 0.01957139547
+              },
+              {
+                "cell": 3,
+                "pair": "0|1",
+                "rack": "spare-rack",
+                "u_mm": -0.2979949931,
+                "v_mm": 0.1990010436
+              }
+            ],
+            "superimposed_compatible_region": {
+              "u_range_mm": [
+                -0.2979949931,
+                0.1079276944
+              ],
+              "v_range_mm": [
+                0.002580508872,
+                0.1990010436
+              ],
+              "outer_radius_envelope_mm": 0.2979949931
+            }
+          }
+        ],
+        "recheck_options": [
+          {
+            "slot": "near",
+            "recheck_frames": "0|2",
+            "wait_available_after_s": 4.4,
+            "occupied_s": 1.15,
+            "evidence_ready_s": 5.55,
+            "deadline_s": 11.9,
+            "deadline_slack_s": 6.35,
+            "max_entry_handoff_budget_mm": 0.079,
+            "matched_cell": 0,
+            "updated_cross_frame_error_radial_mm": 0.01795447468,
+            "new_shot_clearance_mm": 0.06104552532,
+            "new_shot_within_budget": true,
+            "keep_old_entry_error_main_only_mm": 0.01463259017,
+            "keep_old_entry_clearance_mm": 0.06436740983,
+            "keep_old_entry_within_budget": true
+          },
+          {
+            "slot": "mid",
+            "recheck_frames": "2|3",
+            "wait_available_after_s": 6.2,
+            "occupied_s": 1.27,
+            "evidence_ready_s": 7.47,
+            "deadline_s": 13.7,
+            "deadline_slack_s": 6.23,
+            "max_entry_handoff_budget_mm": 0.065,
+            "matched_cell": 1,
+            "updated_cross_frame_error_radial_mm": 0.1913649034,
+            "new_shot_clearance_mm": -0.1263649034,
+            "new_shot_within_budget": false,
+            "keep_old_entry_error_main_only_mm": 0.0296279871,
+            "keep_old_entry_clearance_mm": 0.0353720129,
+            "keep_old_entry_within_budget": true
+          },
+          {
+            "slot": "far",
+            "recheck_frames": "1|3",
+            "wait_available_after_s": 8,
+            "occupied_s": 1.6,
+            "evidence_ready_s": 9.6,
+            "deadline_s": 16.8,
+            "deadline_slack_s": 7.2,
+            "max_entry_handoff_budget_mm": 0.058,
+            "matched_cell": 2,
+            "updated_cross_frame_error_radial_mm": 0.2733987661,
+            "new_shot_clearance_mm": -0.2153987661,
+            "new_shot_within_budget": false,
+            "keep_old_entry_error_main_only_mm": 0.09637766591,
+            "keep_old_entry_clearance_mm": -0.03837766591,
+            "keep_old_entry_within_budget": false
+          }
+        ]
+      },
+      "curve_strips": [
+        {
+          "length_mm": 304.8933954,
+          "control_points": [
+            [
+              555,
+              371
+            ],
+            [
+              755,
+              488
+            ],
+            [
+              745,
+              493
+            ],
+            [
+              600,
+              398
+            ]
+          ],
+          "analytic_extrema": [
+            {
+              "t": 0.5255037188,
+              "x_mm": 707.2091142,
+              "y_mm": 464.4054485,
+              "covered_by_cell": true
+            },
+            {
+              "t": 0.5378167987,
+              "x_mm": 707.1316651,
+              "y_mm": 464.4534771,
+              "covered_by_cell": true
+            }
+          ],
+          "covered_length_mm": 304.8933765,
+          "total_length_mm": 304.8933765,
+          "covered_fraction": 1,
+          "coverage_complete": true,
+          "uncovered_intervals": [],
+          "nearest_cal_cell_distance_to_extrema_mm": 0,
+          "locked_prefix": {
+            "candidate": "D01",
+            "already_traversed_mm": 34,
+            "prefix_end_t": 0.05163413891,
+            "prefix_end_x_mm": 584.3111748,
+            "prefix_end_y_mm": 388.2294304,
+            "residual_turn_allowance_mm": 0.1,
+            "use_deadline_s": 11.9
+          },
+          "local_markers": [
+            {
+              "marker": "Aloc0",
+              "center_x_mm": 588,
+              "center_y_mm": 398,
+              "halfspan_x_mm": 0.035,
+              "halfspan_y_mm": 0.021,
+              "distance_to_curve_mm": 6.531191655,
+              "at_t": 0.065,
+              "effective_s": 2,
+              "received_s": 2.55,
+              "previously_laid_out": true,
+              "admitted": true,
+              "locked_prefix_candidate": true
+            },
+            {
+              "marker": "Aloc1",
+              "center_x_mm": 597,
+              "center_y_mm": 401,
+              "halfspan_x_mm": 0.055,
+              "halfspan_y_mm": 0.033,
+              "distance_to_curve_mm": 4.242640687,
+              "at_t": 1,
+              "effective_s": 2.1,
+              "received_s": 5.55,
+              "previously_laid_out": false,
+              "admitted": true,
+              "locked_prefix_candidate": false
+            }
+          ],
+          "marker_min_distance_to_curve_mm": 4.242640687,
+          "handoff": {
+            "target_route": "mid",
+            "endpoint_access_jump_mm": 9.899494937,
+            "adjacent_curve_min_clearance_mm": 2.057455787,
+            "residual_turn_allowance_mm": 0.1,
+            "endpoint_jump_within_budget": false,
+            "shared_occupancy_clearance": 2.057455787
+          },
+          "as_is_chain_worst_error_mm": 5.171389873,
+          "fused_evidence_envelope_mm": 0.3583328498,
+          "evidence_envelope_limit_mm": 0.2,
+          "evidence_envelope_pass": false,
+          "certified_full_continuous": false
+        },
+        {
+          "length_mm": 80.97627238,
+          "control_points": [
+            [
+              593,
+              391
+            ],
+            [
+              613,
+              398
+            ],
+            [
+              646,
+              407
+            ],
+            [
+              668,
+              421
+            ]
+          ],
+          "analytic_extrema": [],
+          "covered_length_mm": 80.9762723,
+          "total_length_mm": 80.9762723,
+          "covered_fraction": 1,
+          "coverage_complete": true,
+          "uncovered_intervals": [],
+          "nearest_cal_cell_distance_to_extrema_mm": 1000000000,
+          "locked_prefix": {
+            "candidate": "D02",
+            "already_traversed_mm": 11,
+            "prefix_end_t": 0.1589710072,
+            "prefix_end_x_mm": 603.4274404,
+            "prefix_end_y_mm": 394.5020743,
+            "residual_turn_allowance_mm": 0.07,
+            "use_deadline_s": 16.8
+          },
+          "local_markers": [
+            {
+              "marker": "Aloc2",
+              "center_x_mm": 626,
+              "center_y_mm": 405,
+              "halfspan_x_mm": 0.057,
+              "halfspan_y_mm": 0.0342,
+              "distance_to_curve_mm": 2.791851797,
+              "at_t": 0.465,
+              "effective_s": 3.2,
+              "received_s": 3.4,
+              "previously_laid_out": true,
+              "admitted": true,
+              "locked_prefix_candidate": true
+            },
+            {
+              "marker": "Aloc3",
+              "center_x_mm": 627,
+              "center_y_mm": 403,
+              "halfspan_x_mm": 0.037,
+              "halfspan_y_mm": 0.0222,
+              "distance_to_curve_mm": 0.5729271078,
+              "at_t": 0.4685,
+              "effective_s": 3.2,
+              "received_s": 6.4,
+              "previously_laid_out": false,
+              "admitted": true,
+              "locked_prefix_candidate": false
+            }
+          ],
+          "marker_min_distance_to_curve_mm": 0.5729271078,
+          "handoff": {
+            "target_route": "far",
+            "endpoint_access_jump_mm": 207.1352215,
+            "adjacent_curve_min_clearance_mm": 180.7124788,
+            "residual_turn_allowance_mm": 0.07,
+            "endpoint_jump_within_budget": false,
+            "shared_occupancy_clearance": 180.7124788
+          },
+          "as_is_chain_worst_error_mm": 4.927885306,
+          "fused_evidence_envelope_mm": 0.3583328498,
+          "evidence_envelope_limit_mm": 0.2,
+          "evidence_envelope_pass": false,
+          "certified_full_continuous": false
+        },
+        {
+          "length_mm": 110.1942531,
+          "control_points": [
+            [
+              864,
+              354
+            ],
+            [
+              863,
+              397
+            ],
+            [
+              855,
+              421
+            ],
+            [
+              844,
+              462
+            ]
+          ],
+          "analytic_extrema": [],
+          "covered_length_mm": 110.194253,
+          "total_length_mm": 110.194253,
+          "covered_fraction": 1,
+          "coverage_complete": true,
+          "uncovered_intervals": [],
+          "nearest_cal_cell_distance_to_extrema_mm": 1000000000,
+          "locked_prefix": null,
+          "local_markers": [
+            {
+              "marker": "Aloc4",
+              "center_x_mm": 865,
+              "center_y_mm": 405,
+              "halfspan_x_mm": 0.072,
+              "halfspan_y_mm": 0.0432,
+              "distance_to_curve_mm": 6.354650895,
+              "at_t": 0.45,
+              "effective_s": 3,
+              "received_s": 3.4,
+              "previously_laid_out": true,
+              "admitted": true,
+              "locked_prefix_candidate": true
+            },
+            {
+              "marker": "Aloc5",
+              "center_x_mm": 872,
+              "center_y_mm": 411,
+              "halfspan_x_mm": 0.038,
+              "halfspan_y_mm": 0.0228,
+              "distance_to_curve_mm": 14.40755242,
+              "at_t": 0.493,
+              "effective_s": 2.9,
+              "received_s": 4.3,
+              "previously_laid_out": false,
+              "admitted": true,
+              "locked_prefix_candidate": false
+            }
+          ],
+          "marker_min_distance_to_curve_mm": 6.354650895,
+          "handoff": null,
+          "as_is_chain_worst_error_mm": 5.892413559,
+          "fused_evidence_envelope_mm": 0.1485329168,
+          "evidence_envelope_limit_mm": 0.2,
+          "evidence_envelope_pass": true,
+          "certified_full_continuous": true
+        }
+      ],
+      "scheme_comparison": {
+        "local_reroute": {
+          "method": "local_boundary_reroute",
+          "setup_s": 1.8,
+          "capture_s": 4.6,
+          "line_occupancy_s": 6.4,
+          "slot_window_s": [
+            4.4,
+            15
+          ],
+          "compatible_with_existing_approach": true,
+          "earliest_start_s": 4.4,
+          "earliest_finish_s": 10.8,
+          "slot_slack_s": 4.2,
+          "finish_before_tray34_limit": true,
+          "reusable_old_teach_points": [
+            "TP01",
+            "TP02",
+            "TP03",
+            "TP04",
+            "TP05",
+            "TP06"
+          ],
+          "reusable_count": 6,
+          "meets_tray34_min_old": true,
+          "meets_tray35_min_old": true,
+          "routes_robust": {
+            "west": true,
+            "turn": false,
+            "return": false
+          },
+          "strips_certified": {},
+          "strips_certified_map": {
+            "far": true,
+            "mid": false,
+            "near": false
+          },
+          "grid_one_cell_options_within_budget": {},
+          "grid_option_budget_map": {
+            "far": false,
+            "mid": false,
+            "near": true
+          },
+          "blockers": [
+            "one or more routes fail the marker-candidate robust envelope at 0.20 mm",
+            "a continuous strip has an uncovered mid-curve extremum or a failed handoff budget",
+            "updated two-rack cross-frame range exceeds a scheduled entry handoff budget",
+            "local access change conflicts with tray34 accepted non-reroutable path"
+          ],
+          "certifiable_for_whole_next_path": false
+        },
+        "full_reshoot": {
+          "method": "full_four_frame_reshoot",
+          "setup_s": 3.2,
+          "capture_s": 8.7,
+          "line_occupancy_s": 11.9,
+          "slot_window_s": [
+            4.4,
+            21
+          ],
+          "compatible_with_existing_approach": false,
+          "earliest_start_s": 4.4,
+          "earliest_finish_s": 16.3,
+          "slot_slack_s": 4.7,
+          "finish_before_tray35_limit": true,
+          "finish_before_d02_deadline_16_8": true,
+          "covers_frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "covers_all_cal_cells": true,
+          "reusable_old_teach_points_now": [
+            "TP01",
+            "TP02",
+            "TP03",
+            "TP04",
+            "TP05",
+            "TP06"
+          ],
+          "new_tail_requires_recheck_with_new_images": true,
+          "certifiable_as_recovery_path": true,
+          "note": "After capture, re-run review_tool with the new submission workspace to recheck pending TP07-TP12 and strip paths."
+        }
+      },
+      "schedule_and_recovery": {
+        "sequences": [
+          {
+            "sequence": "local_reroute_at_slot_start",
+            "start_s": 4.4,
+            "duration_s": 6.4,
+            "finish_s": 10.8,
+            "slot_window_end_s": 15,
+            "deadline_s": 11.5,
+            "within_slot_window": true,
+            "within_deadline": true,
+            "honors_tray34_window": true,
+            "note": "time-feasible but path-conflicted with tray34"
+          },
+          {
+            "sequence": "full_reshoot_immediate",
+            "start_s": 4.4,
+            "duration_s": 11.9,
+            "finish_s": 16.3,
+            "slot_window_end_s": 21,
+            "deadline_s": 21.2,
+            "within_slot_window": true,
+            "within_deadline": true,
+            "honors_tray34_window": false,
+            "note": "machine fully occupied; overlaps tray34 waiting access window"
+          },
+          {
+            "sequence": "full_after_tray34_limit",
+            "start_s": 11.5,
+            "duration_s": 11.9,
+            "finish_s": 23.4,
+            "slot_window_end_s": 21,
+            "deadline_s": 21.2,
+            "within_slot_window": false,
+            "within_deadline": false,
+            "honors_tray34_window": true,
+            "note": "conservative sequencing after the in-transit task window closes"
+          }
+        ],
+        "earliest_recovery": {
+          "decision_clock_s": 7.1,
+          "tray34_window_close_s": 11.5,
+          "local_rollback_finish_s": 10.8,
+          "full_unconstrained_finish_s": 16.3,
+          "conservative_next_disposition_finish_s": 23.4,
+          "conservative_within_full_slot": false,
+          "conservative_within_tray35_limit": false,
+          "scalar_earliest_safe_next_disposition_s": 23.4,
+          "crew_action": "Report the tray34 shared-access conflict now; keep releasing TP01-TP06 on old evidence; do not process the whole new-tail segment under the local track; schedule the four-frame reshoot around tray34 and open a later slot if the conservative 23.4 s finish misses 21.2 s."
+        }
+      },
+      "conflicts": [
+        {
+          "code": "CONFLICT_TRAY34_ACCEPTED_ACCESS",
+          "target": "tray34 / TP05 / D01 near->mid",
+          "metric_mm_or_s": 9.899494937,
+          "limit": 0.1,
+          "description": "Local reroute changes adjacent access of the in-transit tray34 (accepted through TP05, can_reroute=0, needs 6 old teach points). D01 endpoint jump 9.899 mm exceeds residual turn allowance 0.100; turn route robust envelope also fails at the binding run.",
+          "earliest_recovery_anchor_s": 11.5
+        },
+        {
+          "code": "GRID_RANGE_EXCEEDS_HANDOFF_BUDGET",
+          "target": "grid_schedule:far",
+          "metric_mm_or_s": 0.2733987661,
+          "limit": 0.058,
+          "description": "Updated two-bench cross-frame residual range exceeds the scheduled entry handoff budget; a single new cell cannot restore clearance for this coverage.",
+          "earliest_recovery_anchor_s": 0
+        },
+        {
+          "code": "GRID_RANGE_EXCEEDS_HANDOFF_BUDGET",
+          "target": "grid_schedule:mid",
+          "metric_mm_or_s": 0.1913649034,
+          "limit": 0.065,
+          "description": "Updated two-bench cross-frame residual range exceeds the scheduled entry handoff budget; a single new cell cannot restore clearance for this coverage.",
+          "earliest_recovery_anchor_s": 0
+        },
+        {
+          "code": "CURVE_PROOF_SCOPE_GAP",
+          "target": "strip:near",
+          "metric_mm_or_s": 304.8933954,
+          "limit": 0.2,
+          "description": "Full cubic Bezier (including analytic mid-curve extremum and adjacent coverage handoff) is not certified by time-valid calibrated cells and candidate markers; already-traversed prefix length cannot be re-adjusted by late markers.",
+          "earliest_recovery_anchor_s": 0
+        },
+        {
+          "code": "CURVE_PROOF_SCOPE_GAP",
+          "target": "strip:mid",
+          "metric_mm_or_s": 80.97627238,
+          "limit": 0.2,
+          "description": "Full cubic Bezier (including analytic mid-curve extremum and adjacent coverage handoff) is not certified by time-valid calibrated cells and candidate markers; already-traversed prefix length cannot be re-adjusted by late markers.",
+          "earliest_recovery_anchor_s": 0
+        },
+        {
+          "code": "SCHEDULE_WINDOW_MISS",
+          "target": "tray35 next-batch window",
+          "metric_mm_or_s": 23.4,
+          "limit": 21.2,
+          "description": "Sequencing the full reshoot after tray34's limit finishes at 23.400 s, past tray35 limit 21.200 s and the full slot end 21.000 s.",
+          "earliest_recovery_anchor_s": 23.4
+        }
+      ],
+      "regions": [
+        {
+          "region_id": "REGION-S01",
+          "kind": "overlap_seam",
+          "coverage": "S01 OLD_OLD",
+          "basis_status": "PROVEN_WITHIN_TOL",
+          "usable_now": true,
+          "worst_mm": 0.05408326913,
+          "limit_mm": 0.25,
+          "reshoot_scope": [],
+          "reason": "Acquired seam vector and effective chain field both within 0.25 mm."
+        },
+        {
+          "region_id": "REGION-S02",
+          "kind": "overlap_seam",
+          "coverage": "S02 OLD_NEW",
+          "basis_status": "OUT_OF_TOLERANCE",
+          "usable_now": false,
+          "worst_mm": 3.251287378,
+          "limit_mm": 0.25,
+          "reshoot_scope": [
+            "FRAME2",
+            "FRAME3",
+            "CROSS_BRIDGE"
+          ],
+          "reason": "Actual cross-zone landing evidence exceeds the 0.25 mm junction tolerance under a run."
+        },
+        {
+          "region_id": "REGION-S12",
+          "kind": "overlap_seam",
+          "coverage": "S12 OLD_NEW",
+          "basis_status": "OUT_OF_TOLERANCE",
+          "usable_now": false,
+          "worst_mm": 4.564957188,
+          "limit_mm": 0.25,
+          "reshoot_scope": [
+            "FRAME2",
+            "FRAME3",
+            "CROSS_BRIDGE"
+          ],
+          "reason": "Actual cross-zone landing evidence exceeds the 0.25 mm junction tolerance under a run."
+        },
+        {
+          "region_id": "REGION-S13",
+          "kind": "overlap_seam",
+          "coverage": "S13 OLD_NEW",
+          "basis_status": "OUT_OF_TOLERANCE",
+          "usable_now": false,
+          "worst_mm": 5.998620714,
+          "limit_mm": 0.25,
+          "reshoot_scope": [
+            "FRAME2",
+            "FRAME3",
+            "CROSS_BRIDGE"
+          ],
+          "reason": "Actual cross-zone landing evidence exceeds the 0.25 mm junction tolerance under a run."
+        },
+        {
+          "region_id": "REGION-S23",
+          "kind": "overlap_seam",
+          "coverage": "S23 NEW_NEW",
+          "basis_status": "OUT_OF_TOLERANCE",
+          "usable_now": false,
+          "worst_mm": 4.807463717,
+          "limit_mm": 0.25,
+          "reshoot_scope": [
+            "FRAME2",
+            "FRAME3",
+            "CROSS_BRIDGE"
+          ],
+          "reason": "Actual cross-zone landing evidence exceeds the 0.25 mm junction tolerance under a run."
+        },
+        {
+          "region_id": "REGION-ROUTE-west",
+          "kind": "taught_route",
+          "coverage": "TP01..TP05",
+          "basis_status": "PROVEN_ROBUST",
+          "usable_now": true,
+          "worst_mm": 0,
+          "limit_mm": 0.2,
+          "reshoot_scope": [],
+          "reason": "All chain landings and admitted marker candidates stay within the 0.20 mm access allowance."
+        },
+        {
+          "region_id": "REGION-ROUTE-turn",
+          "kind": "taught_route",
+          "coverage": "TP05..TP09",
+          "basis_status": "SEGMENT_HOLD",
+          "usable_now": false,
+          "worst_mm": 0.999,
+          "limit_mm": 0.2,
+          "reshoot_scope": [
+            "TP07",
+            "TP08",
+            "TP09",
+            "TP10",
+            "TP11",
+            "TP12",
+            "NEW_FRAMES_2_3"
+          ],
+          "reason": "Robust candidate envelope or chain landing breaches; the whole route segment is withheld even if individual points look合格."
+        },
+        {
+          "region_id": "REGION-ROUTE-return",
+          "kind": "taught_route",
+          "coverage": "TP09..TP12",
+          "basis_status": "SEGMENT_HOLD",
+          "usable_now": false,
+          "worst_mm": 0.999,
+          "limit_mm": 0.2,
+          "reshoot_scope": [
+            "TP07",
+            "TP08",
+            "TP09",
+            "TP10",
+            "TP11",
+            "TP12",
+            "NEW_FRAMES_2_3"
+          ],
+          "reason": "Robust candidate envelope or chain landing breaches; the whole route segment is withheld even if individual points look合格."
+        },
+        {
+          "region_id": "REGION-CELL0",
+          "kind": "calibration_cell",
+          "coverage": "0|2 rect",
+          "basis_status": "CROSS_BENCH_DISAGREE",
+          "usable_now": false,
+          "worst_mm": 0.02943642826,
+          "limit_mm": 0.025,
+          "reshoot_scope": [
+            "RECAPTURE_CELL0",
+            "FRAME0",
+            "FRAME2"
+          ],
+          "reason": "Two bench calibrations disagree beyond the shared-edge continuity error; local residual cannot be certified."
+        },
+        {
+          "region_id": "REGION-CELL1",
+          "kind": "calibration_cell",
+          "coverage": "2|3 rect",
+          "basis_status": "CROSS_BENCH_DISAGREE",
+          "usable_now": false,
+          "worst_mm": 0.1920815188,
+          "limit_mm": 0.027,
+          "reshoot_scope": [
+            "RECAPTURE_CELL1",
+            "FRAME2",
+            "FRAME3"
+          ],
+          "reason": "Two bench calibrations disagree beyond the shared-edge continuity error; local residual cannot be certified."
+        },
+        {
+          "region_id": "REGION-CELL2",
+          "kind": "calibration_cell",
+          "coverage": "1|3 rect",
+          "basis_status": "CROSS_BENCH_DISAGREE",
+          "usable_now": false,
+          "worst_mm": 0.3548826469,
+          "limit_mm": 0.019,
+          "reshoot_scope": [
+            "RECAPTURE_CELL2",
+            "FRAME1",
+            "FRAME3"
+          ],
+          "reason": "Two bench calibrations disagree beyond the shared-edge continuity error; local residual cannot be certified."
+        },
+        {
+          "region_id": "REGION-CELL3",
+          "kind": "calibration_cell",
+          "coverage": "0|1 rect",
+          "basis_status": "CROSS_BENCH_DISAGREE",
+          "usable_now": false,
+          "worst_mm": 0.443811026,
+          "limit_mm": 0.018,
+          "reshoot_scope": [
+            "RECAPTURE_CELL3",
+            "FRAME0",
+            "FRAME1"
+          ],
+          "reason": "Two bench calibrations disagree beyond the shared-edge continuity error; local residual cannot be certified."
+        },
+        {
+          "region_id": "REGION-CELL4",
+          "kind": "calibration_cell",
+          "coverage": "3|2 rect",
+          "basis_status": "CROSS_BENCH_DISAGREE",
+          "usable_now": false,
+          "worst_mm": 0.2484044483,
+          "limit_mm": 0.027,
+          "reshoot_scope": [
+            "RECAPTURE_CELL4",
+            "FRAME3",
+            "FRAME2"
+          ],
+          "reason": "Two bench calibrations disagree beyond the shared-edge continuity error; local residual cannot be certified."
+        },
+        {
+          "region_id": "REGION-CELL5",
+          "kind": "calibration_cell",
+          "coverage": "2|0 rect",
+          "basis_status": "CROSS_BENCH_DISAGREE",
+          "usable_now": false,
+          "worst_mm": 0.08827186206,
+          "limit_mm": 0.015,
+          "reshoot_scope": [
+            "RECAPTURE_CELL5",
+            "FRAME2",
+            "FRAME0"
+          ],
+          "reason": "Two bench calibrations disagree beyond the shared-edge continuity error; local residual cannot be certified."
+        },
+        {
+          "region_id": "REGION-STRIP-near",
+          "kind": "continuous_bezier",
+          "coverage": "near source 0|2",
+          "basis_status": "PROOF_GAP_OR_HANDOFF_FAIL",
+          "usable_now": false,
+          "worst_mm": 0.3583328498,
+          "limit_mm": 0.2,
+          "reshoot_scope": [
+            "RECUT_near",
+            "RECAL_GRID_CELLS_ALONG_CURVE",
+            "FULL_FOUR_FRAME"
+          ],
+          "reason": "Mid-curve deformation envelope or adjacent shared-occupancy handoff exceeds the evidence budget; keep only independently proven prefixes."
+        },
+        {
+          "region_id": "REGION-STRIP-mid",
+          "kind": "continuous_bezier",
+          "coverage": "mid source 1|3",
+          "basis_status": "PROOF_GAP_OR_HANDOFF_FAIL",
+          "usable_now": false,
+          "worst_mm": 0.3583328498,
+          "limit_mm": 0.2,
+          "reshoot_scope": [
+            "RECUT_mid",
+            "RECAL_GRID_CELLS_ALONG_CURVE",
+            "FULL_FOUR_FRAME"
+          ],
+          "reason": "Mid-curve deformation envelope or adjacent shared-occupancy handoff exceeds the evidence budget; keep only independently proven prefixes."
+        },
+        {
+          "region_id": "REGION-STRIP-far",
+          "kind": "continuous_bezier",
+          "coverage": "far source 1|3",
+          "basis_status": "CURVE_CERTIFIED",
+          "usable_now": true,
+          "worst_mm": 0.1485329168,
+          "limit_mm": 0.2,
+          "reshoot_scope": [],
+          "reason": "Full curve extrema, coverage, fused evidence envelope and attached handoff budget satisfied."
+        }
+      ],
+      "disposition": {
+        "next_batch_disposition": "FULL_RESHOOT_RECOMMENDED",
+        "binding_bench_run": "bench_beta",
+        "replay_basis_complete": true,
+        "missing_replay_basis": [],
+        "release_now_old_teach_segment": [
+          "TP01",
+          "TP02",
+          "TP03",
+          "TP04",
+          "TP05",
+          "TP06"
+        ],
+        "release_now_proven_curves": [
+          "far"
+        ],
+        "release_description": "TP01-TP06 (OLD lens, tiles 0/1) verified under both runs and the 0.20 mm access allowance; satisfies tray34 minimum 6 old points. The far Bezier strip is independently certified inside cell 4, but its upstream D02 handoff from mid is not, so the end-to-end next path stays held.",
+        "hold_pending_new_evidence": [
+          "TP07",
+          "TP08",
+          "TP09",
+          "TP10",
+          "TP11",
+          "TP12",
+          "strip:near",
+          "strip:mid"
+        ],
+        "recommended_action": "Arrange the four-frame full reshoot (local slot cannot certify the complete next path and conflicts with tray34); preserve the original submission and this report; re-run the tool against the new image workspace to recheck pending paths.",
+        "blocking_check_count": 36,
+        "basis_warnings": []
+      },
+      "checks": [
+        {
+          "code": "BENCH_REPLAY_bench_alpha",
+          "target": "bench_alpha",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0,
+          "limit": 0,
+          "pass": true,
+          "detail": "bench.elf normal stdin replay; stdout/exit unchanged"
+        },
+        {
+          "code": "BENCH_RMS_CONSISTENCY_bench_alpha",
+          "target": "bench_alpha",
+          "severity": "INFO",
+          "value_mm_or_s": 0.142,
+          "limit": 0.142,
+          "pass": true,
+          "detail": "public STITCH_RMS is the mean last-column of pre-swap frames only"
+        },
+        {
+          "code": "TP_POS_TP01_bench_alpha",
+          "target": "TP01",
+          "severity": "INFO",
+          "value_mm_or_s": 0.01506195149,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP02_bench_alpha",
+          "target": "TP02",
+          "severity": "INFO",
+          "value_mm_or_s": 0.0206651823,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP03_bench_alpha",
+          "target": "TP03",
+          "severity": "INFO",
+          "value_mm_or_s": 0.02874456319,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP04_bench_alpha",
+          "target": "TP04",
+          "severity": "INFO",
+          "value_mm_or_s": 0.03702026437,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP05_bench_alpha",
+          "target": "TP05",
+          "severity": "INFO",
+          "value_mm_or_s": 0.04626621984,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP06_bench_alpha",
+          "target": "TP06",
+          "severity": "INFO",
+          "value_mm_or_s": 0.05372768256,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP07_bench_alpha",
+          "target": "TP07",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.4886178222,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP08_bench_alpha",
+          "target": "TP08",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.4476278547,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP09_bench_alpha",
+          "target": "TP09",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.4170874764,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP10_bench_alpha",
+          "target": "TP10",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.3605248119,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP11_bench_alpha",
+          "target": "TP11",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.3447544535,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP12_bench_alpha",
+          "target": "TP12",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.3670409469,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "SEG_TP01_TP02_bench_alpha",
+          "target": "TP01-TP02",
+          "severity": "INFO",
+          "value_mm_or_s": 0.0206651823,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP02_TP03_bench_alpha",
+          "target": "TP02-TP03",
+          "severity": "INFO",
+          "value_mm_or_s": 0.02874456319,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP03_TP04_bench_alpha",
+          "target": "TP03-TP04",
+          "severity": "INFO",
+          "value_mm_or_s": 0.03702026437,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP04_TP05_bench_alpha",
+          "target": "TP04-TP05",
+          "severity": "INFO",
+          "value_mm_or_s": 0.04626621984,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP05_TP06_bench_alpha",
+          "target": "TP05-TP06",
+          "severity": "INFO",
+          "value_mm_or_s": 0.05372768256,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP06_TP07_bench_alpha",
+          "target": "TP06-TP07",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.4886178222,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous old->new cross-zone segment sampled under both relations"
+        },
+        {
+          "code": "SEG_TP07_TP08_bench_alpha",
+          "target": "TP07-TP08",
+          "severity": "INFO",
+          "value_mm_or_s": 0.4886178222,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP08_TP09_bench_alpha",
+          "target": "TP08-TP09",
+          "severity": "INFO",
+          "value_mm_or_s": 0.4476278547,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP09_TP10_bench_alpha",
+          "target": "TP09-TP10",
+          "severity": "INFO",
+          "value_mm_or_s": 0.4170874764,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP10_TP11_bench_alpha",
+          "target": "TP10-TP11",
+          "severity": "INFO",
+          "value_mm_or_s": 0.3605248119,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP11_TP12_bench_alpha",
+          "target": "TP11-TP12",
+          "severity": "INFO",
+          "value_mm_or_s": 0.3670409469,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEAM_S01_bench_alpha",
+          "target": "S01",
+          "severity": "INFO",
+          "value_mm_or_s": 0.05408326913,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S02_bench_alpha",
+          "target": "S02",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.1712161143,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S12_bench_alpha",
+          "target": "S12",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.2723129652,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S13_bench_alpha",
+          "target": "S13",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.4322331842,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S23_bench_alpha",
+          "target": "S23",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.3596889382,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "BENCH_REPLAY_bench_beta",
+          "target": "bench_beta",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0,
+          "limit": 0,
+          "pass": true,
+          "detail": "bench.elf normal stdin replay; stdout/exit unchanged"
+        },
+        {
+          "code": "BENCH_RMS_CONSISTENCY_bench_beta",
+          "target": "bench_beta",
+          "severity": "INFO",
+          "value_mm_or_s": 0.142,
+          "limit": 0.142,
+          "pass": true,
+          "detail": "public STITCH_RMS is the mean last-column of pre-swap frames only"
+        },
+        {
+          "code": "TP_POS_TP01_bench_beta",
+          "target": "TP01",
+          "severity": "INFO",
+          "value_mm_or_s": 0.01506195149,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP02_bench_beta",
+          "target": "TP02",
+          "severity": "INFO",
+          "value_mm_or_s": 0.0206651823,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP03_bench_beta",
+          "target": "TP03",
+          "severity": "INFO",
+          "value_mm_or_s": 0.02874456319,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP04_bench_beta",
+          "target": "TP04",
+          "severity": "INFO",
+          "value_mm_or_s": 0.03702026437,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP05_bench_beta",
+          "target": "TP05",
+          "severity": "INFO",
+          "value_mm_or_s": 0.04626621984,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP06_bench_beta",
+          "target": "TP06",
+          "severity": "INFO",
+          "value_mm_or_s": 0.05372768256,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "old-calibration chain landing"
+        },
+        {
+          "code": "TP_POS_TP07_bench_beta",
+          "target": "TP07",
+          "severity": "BLOCK",
+          "value_mm_or_s": 6.43960964,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP08_bench_beta",
+          "target": "TP08",
+          "severity": "BLOCK",
+          "value_mm_or_s": 5.897957787,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP09_bench_beta",
+          "target": "TP09",
+          "severity": "BLOCK",
+          "value_mm_or_s": 5.319826029,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP10_bench_beta",
+          "target": "TP10",
+          "severity": "BLOCK",
+          "value_mm_or_s": 4.534077363,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP11_bench_beta",
+          "target": "TP11",
+          "severity": "BLOCK",
+          "value_mm_or_s": 3.881062942,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "TP_POS_TP12_bench_beta",
+          "target": "TP12",
+          "severity": "BLOCK",
+          "value_mm_or_s": 3.464941841,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "new-lens chain landing vs published position tolerance"
+        },
+        {
+          "code": "SEG_TP01_TP02_bench_beta",
+          "target": "TP01-TP02",
+          "severity": "INFO",
+          "value_mm_or_s": 0.0206651823,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP02_TP03_bench_beta",
+          "target": "TP02-TP03",
+          "severity": "INFO",
+          "value_mm_or_s": 0.02874456319,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP03_TP04_bench_beta",
+          "target": "TP03-TP04",
+          "severity": "INFO",
+          "value_mm_or_s": 0.03702026437,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP04_TP05_bench_beta",
+          "target": "TP04-TP05",
+          "severity": "INFO",
+          "value_mm_or_s": 0.04626621984,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP05_TP06_bench_beta",
+          "target": "TP05-TP06",
+          "severity": "INFO",
+          "value_mm_or_s": 0.05372768256,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP06_TP07_bench_beta",
+          "target": "TP06-TP07",
+          "severity": "BLOCK",
+          "value_mm_or_s": 6.49555254,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous old->new cross-zone segment sampled under both relations"
+        },
+        {
+          "code": "SEG_TP07_TP08_bench_beta",
+          "target": "TP07-TP08",
+          "severity": "INFO",
+          "value_mm_or_s": 6.43960964,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP08_TP09_bench_beta",
+          "target": "TP08-TP09",
+          "severity": "INFO",
+          "value_mm_or_s": 5.897957787,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP09_TP10_bench_beta",
+          "target": "TP09-TP10",
+          "severity": "INFO",
+          "value_mm_or_s": 5.319826029,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP10_TP11_bench_beta",
+          "target": "TP10-TP11",
+          "severity": "INFO",
+          "value_mm_or_s": 4.534077363,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEG_TP11_TP12_bench_beta",
+          "target": "TP11-TP12",
+          "severity": "INFO",
+          "value_mm_or_s": 3.881062942,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "continuous taught segment"
+        },
+        {
+          "code": "SEAM_S01_bench_beta",
+          "target": "S01",
+          "severity": "INFO",
+          "value_mm_or_s": 0.05408326913,
+          "limit": 0.25,
+          "pass": true,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S02_bench_beta",
+          "target": "S02",
+          "severity": "BLOCK",
+          "value_mm_or_s": 3.251287378,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S12_bench_beta",
+          "target": "S12",
+          "severity": "BLOCK",
+          "value_mm_or_s": 4.564957188,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S13_bench_beta",
+          "target": "S13",
+          "severity": "BLOCK",
+          "value_mm_or_s": 5.998620714,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "SEAM_S23_bench_beta",
+          "target": "S23",
+          "severity": "BLOCK",
+          "value_mm_or_s": 4.807463717,
+          "limit": 0.25,
+          "pass": false,
+          "detail": "seam evidence = acquired new-vs-ref vector plus effective chain field at datum"
+        },
+        {
+          "code": "MARKER_ADMIT_F1",
+          "target": "F1",
+          "severity": "INFO",
+          "value_mm_or_s": 7.1,
+          "limit": 15,
+          "pass": true,
+          "detail": "candidate coordinate box still compatible with acquired marker at decision time"
+        },
+        {
+          "code": "MARKER_ADMIT_F1alt",
+          "target": "F1alt",
+          "severity": "INFO",
+          "value_mm_or_s": 7.1,
+          "limit": 8,
+          "pass": true,
+          "detail": "candidate coordinate box still compatible with acquired marker at decision time"
+        },
+        {
+          "code": "MARKER_ADMIT_F7",
+          "target": "F7",
+          "severity": "INFO",
+          "value_mm_or_s": 7.1,
+          "limit": 18,
+          "pass": true,
+          "detail": "candidate coordinate box still compatible with acquired marker at decision time"
+        },
+        {
+          "code": "MARKER_ADMIT_F7late",
+          "target": "F7late",
+          "severity": "INFO",
+          "value_mm_or_s": 7.1,
+          "limit": 18,
+          "pass": true,
+          "detail": "candidate coordinate box still compatible with acquired marker at decision time"
+        },
+        {
+          "code": "MARKER_ADMIT_F10",
+          "target": "F10",
+          "severity": "INFO",
+          "value_mm_or_s": 7.1,
+          "limit": 14,
+          "pass": true,
+          "detail": "candidate coordinate box still compatible with acquired marker at decision time"
+        },
+        {
+          "code": "ROUTE_ROBUST_west",
+          "target": "west",
+          "severity": "INFO",
+          "value_mm_or_s": 0.1224239509,
+          "limit": 0.2,
+          "pass": true,
+          "detail": "worst chain landing plus every admissible marker candidate corner; one bad candidate blocks the whole route"
+        },
+        {
+          "code": "ROUTE_ROBUST_turn",
+          "target": "turn",
+          "severity": "BLOCK",
+          "value_mm_or_s": 6.529964496,
+          "limit": 0.2,
+          "pass": false,
+          "detail": "worst chain landing plus every admissible marker candidate corner; one bad candidate blocks the whole route"
+        },
+        {
+          "code": "ROUTE_ROBUST_return",
+          "target": "return",
+          "severity": "BLOCK",
+          "value_mm_or_s": 5.441891586,
+          "limit": 0.2,
+          "pass": false,
+          "detail": "worst chain landing plus every admissible marker candidate corner; one bad candidate blocks the whole route"
+        },
+        {
+          "code": "GRID_REPLAY_grid_main",
+          "target": "grid_main",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0,
+          "limit": 0,
+          "pass": true,
+          "detail": "cal_grid.elf normal replay for main-rack"
+        },
+        {
+          "code": "GRID_REPLAY_grid_spare",
+          "target": "grid_spare",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0,
+          "limit": 0,
+          "pass": true,
+          "detail": "cal_grid.elf normal replay for spare-rack"
+        },
+        {
+          "code": "GRID_CROSSBENCH_CELL0",
+          "target": "cell0",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.02943642826,
+          "limit": 0.025,
+          "pass": false,
+          "detail": "main full-frame vs spare local-grid residual must agree on the shared physical cell edge"
+        },
+        {
+          "code": "GRID_CROSSBENCH_CELL1",
+          "target": "cell1",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.1920815188,
+          "limit": 0.027,
+          "pass": false,
+          "detail": "main full-frame vs spare local-grid residual must agree on the shared physical cell edge"
+        },
+        {
+          "code": "GRID_CROSSBENCH_CELL2",
+          "target": "cell2",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.3548826469,
+          "limit": 0.019,
+          "pass": false,
+          "detail": "main full-frame vs spare local-grid residual must agree on the shared physical cell edge"
+        },
+        {
+          "code": "GRID_CROSSBENCH_CELL3",
+          "target": "cell3",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.443811026,
+          "limit": 0.018,
+          "pass": false,
+          "detail": "main full-frame vs spare local-grid residual must agree on the shared physical cell edge"
+        },
+        {
+          "code": "GRID_CROSSBENCH_CELL4",
+          "target": "cell4",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.2484044483,
+          "limit": 0.027,
+          "pass": false,
+          "detail": "main full-frame vs spare local-grid residual must agree on the shared physical cell edge"
+        },
+        {
+          "code": "GRID_CROSSBENCH_CELL5",
+          "target": "cell5",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.08827186206,
+          "limit": 0.015,
+          "pass": false,
+          "detail": "main full-frame vs spare local-grid residual must agree on the shared physical cell edge"
+        },
+        {
+          "code": "GRID_NEWSHOT_near",
+          "target": "near",
+          "severity": "INFO",
+          "value_mm_or_s": 0.01795447468,
+          "limit": 0.079,
+          "pass": true,
+          "detail": "one new cell shot fused with both benches; clearance and wait from updated range"
+        },
+        {
+          "code": "GRID_OLDENTRY_near",
+          "target": "near",
+          "severity": "INFO",
+          "value_mm_or_s": 0.01463259017,
+          "limit": 0.079,
+          "pass": true,
+          "detail": "keep original full-frame entry evidence only"
+        },
+        {
+          "code": "GRID_NEWSHOT_mid",
+          "target": "mid",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.1913649034,
+          "limit": 0.065,
+          "pass": false,
+          "detail": "one new cell shot fused with both benches; clearance and wait from updated range"
+        },
+        {
+          "code": "GRID_OLDENTRY_mid",
+          "target": "mid",
+          "severity": "INFO",
+          "value_mm_or_s": 0.0296279871,
+          "limit": 0.065,
+          "pass": true,
+          "detail": "keep original full-frame entry evidence only"
+        },
+        {
+          "code": "GRID_NEWSHOT_far",
+          "target": "far",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.2733987661,
+          "limit": 0.058,
+          "pass": false,
+          "detail": "one new cell shot fused with both benches; clearance and wait from updated range"
+        },
+        {
+          "code": "GRID_OLDENTRY_far",
+          "target": "far",
+          "severity": "INFO",
+          "value_mm_or_s": 0.09637766591,
+          "limit": 0.058,
+          "pass": false,
+          "detail": "keep original full-frame entry evidence only"
+        },
+        {
+          "code": "STRIP_EVIDENCE_ENVELOPE_near",
+          "target": "near",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.3583328498,
+          "limit": 0.2,
+          "pass": false,
+          "detail": "fused two-rack bilinear cell residual at every curve sample/extremum vs 0.20 mm access allowance"
+        },
+        {
+          "code": "STRIP_HANDOFF_D01",
+          "target": "near->mid",
+          "severity": "BLOCK",
+          "value_mm_or_s": 9.899494937,
+          "limit": 0.1,
+          "pass": false,
+          "detail": "continuous path handoff across adjacent coverage under traversed-length/switch constraints"
+        },
+        {
+          "code": "STRIP_COVERAGE_near",
+          "target": "near",
+          "severity": "INFO",
+          "value_mm_or_s": 0,
+          "limit": 0,
+          "pass": true,
+          "detail": "full Bezier including analytic mid-curve extrema must lie inside time-valid calibrated cells"
+        },
+        {
+          "code": "STRIP_EVIDENCE_ENVELOPE_mid",
+          "target": "mid",
+          "severity": "BLOCK",
+          "value_mm_or_s": 0.3583328498,
+          "limit": 0.2,
+          "pass": false,
+          "detail": "fused two-rack bilinear cell residual at every curve sample/extremum vs 0.20 mm access allowance"
+        },
+        {
+          "code": "STRIP_HANDOFF_D02",
+          "target": "mid->far",
+          "severity": "BLOCK",
+          "value_mm_or_s": 207.1352215,
+          "limit": 0.07,
+          "pass": false,
+          "detail": "continuous path handoff across adjacent coverage under traversed-length/switch constraints"
+        },
+        {
+          "code": "STRIP_COVERAGE_mid",
+          "target": "mid",
+          "severity": "INFO",
+          "value_mm_or_s": 0,
+          "limit": 0,
+          "pass": true,
+          "detail": "full Bezier including analytic mid-curve extrema must lie inside time-valid calibrated cells"
+        },
+        {
+          "code": "STRIP_EVIDENCE_ENVELOPE_far",
+          "target": "far",
+          "severity": "INFO",
+          "value_mm_or_s": 0.1485329168,
+          "limit": 0.2,
+          "pass": true,
+          "detail": "fused two-rack bilinear cell residual at every curve sample/extremum vs 0.20 mm access allowance"
+        },
+        {
+          "code": "STRIP_COVERAGE_far",
+          "target": "far",
+          "severity": "INFO",
+          "value_mm_or_s": 0,
+          "limit": 0,
+          "pass": true,
+          "detail": "full Bezier including analytic mid-curve extrema must lie inside time-valid calibrated cells"
+        },
+        {
+          "code": "CONFLICT_TRAY34_SHARED_ACCESS",
+          "target": "tray34/TP05/D01",
+          "severity": "BLOCK",
+          "value_mm_or_s": 9.899494937,
+          "limit": 0.1,
+          "pass": false,
+          "detail": "in-transit tray34 accepted through TP05, cannot reroute; local boundary track changes adjacent access"
+        }
+      ],
+      "performance": {
+        "wall_ms": 90.971606,
+        "self_peak_rss_kb": 5120,
+        "child_max_rss_kb": 3680,
+        "budget_wall_ms": 40000,
+        "budget_peak_rss_mib": 256,
+        "logical_cores_budget": 2,
+        "wall_within_budget": true,
+        "rss_within_budget": true
+      },
+      "provenance": {
+        "files": {
+          "data/teach_path_nominal.csv": {
+            "size_bytes": 520,
+            "sha256": "2c8923781d6a05e359f75069d75ac20e4889a9e5bbf76b0174ed04abafa8aad7"
+          },
+          "data/tray_overlap_seams.csv": {
+            "size_bytes": 529,
+            "sha256": "e90827b4d2250c4bdd4eac2497288677be6c53ea1da6acca6ddc15ac85071560"
+          },
+          "data/observed_fiducials.csv": {
+            "size_bytes": 327,
+            "sha256": "876a1b762e7616360421d422defa6cd0f816b00abb016dc0f7d7ff7e61dea046"
+          },
+          "data/seam_routes.csv": {
+            "size_bytes": 192,
+            "sha256": "657b0766e86989715c04b89d1d2a07aa5ce76ad195fb400b9fd22d2a37c7e1e8"
+          },
+          "data/available_slots.csv": {
+            "size_bytes": 130,
+            "sha256": "2e034beef8b4e869d43436d35b1560724fc5a7a6d5b900c21ff4db63a05c5588"
+          },
+          "data/live_trays.csv": {
+            "size_bytes": 139,
+            "sha256": "a46f0b79bb2801e1d4adb2a94f5eb8e3d2b40b5130d51263e80699b25f3986ac"
+          },
+          "data/grid_schedule.csv": {
+            "size_bytes": 172,
+            "sha256": "9a90d0b3490d3ef7bca48f710586bdae10371d295cead7ac061e2d264f8d16a1"
+          },
+          "data/warp_tiles.csv": {
+            "size_bytes": 299,
+            "sha256": "a735ee2199314240dae073bde780004f1c2a7d168458ef3e6ba0efb58c616e47"
+          },
+          "combinations/strips.csv": {
+            "size_bytes": 204,
+            "sha256": "f91fa8b173b02292febcfa19180de7cf9357f7dc108b84e50f76f3075d248e0c"
+          },
+          "combinations/delayed_markers.csv": {
+            "size_bytes": 404,
+            "sha256": "11a32923537caaf643d565406d6c1a293f732e6914dc0057e816845167852a82"
+          },
+          "combinations/route_state.csv": {
+            "size_bytes": 158,
+            "sha256": "2b665bda534feccbcb55ac37aacae34bd8cf162765f336a11d819518ddcf6df5"
+          },
+          "devices/bench.elf": {
+            "size_bytes": 144096,
+            "sha256": "f19ed786d383af5d98b159fc2cce6cb3b0212c6d0f3bc72d975598ec63aeb3d5"
+          },
+          "cases/lot_alpha.inp": {
+            "size_bytes": 285,
+            "sha256": "1fa59069c8fa071e008863ec7f32fd1ec81dee2e116cf7a22a5ae29bf8b82aae"
+          },
+          "cases/lot_beta.inp": {
+            "size_bytes": 289,
+            "sha256": "4b6d36c05d051c7b5ce33a01e95e11b6245fa6d1ccb9f2ee32b47bfa5d11dd40"
+          },
+          "devices/cal_grid.elf": {
+            "size_bytes": 73008,
+            "sha256": "84064922a8d2d263765dd60c5c6bbc3c5843cc40e5800cefb75d6555bf0d726e"
+          },
+          "cases/grid_main.txt": {
+            "size_bytes": 85,
+            "sha256": "0fe8759bb34575f17b1108083ffa625f8ffa53d421241bbd7265cc83f7cac59a"
+          },
+          "cases/grid_spare.txt": {
+            "size_bytes": 86,
+            "sha256": "de2b1778126bc17034cfdceaeac4fe2d4376c18e16d6659b0122aca8d66abdbc"
+          }
+        },
+        "note": "Original inputs and device binaries are never modified; replay stdout/stderr and exit codes are archived under replay/."
+      }
+    }

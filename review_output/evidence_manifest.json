@@ -1,0 +1,73 @@
+{
+      "files": {
+        "data/teach_path_nominal.csv": {
+          "size_bytes": 520,
+          "sha256": "2c8923781d6a05e359f75069d75ac20e4889a9e5bbf76b0174ed04abafa8aad7"
+        },
+        "data/tray_overlap_seams.csv": {
+          "size_bytes": 529,
+          "sha256": "e90827b4d2250c4bdd4eac2497288677be6c53ea1da6acca6ddc15ac85071560"
+        },
+        "data/observed_fiducials.csv": {
+          "size_bytes": 327,
+          "sha256": "876a1b762e7616360421d422defa6cd0f816b00abb016dc0f7d7ff7e61dea046"
+        },
+        "data/seam_routes.csv": {
+          "size_bytes": 192,
+          "sha256": "657b0766e86989715c04b89d1d2a07aa5ce76ad195fb400b9fd22d2a37c7e1e8"
+        },
+        "data/available_slots.csv": {
+          "size_bytes": 130,
+          "sha256": "2e034beef8b4e869d43436d35b1560724fc5a7a6d5b900c21ff4db63a05c5588"
+        },
+        "data/live_trays.csv": {
+          "size_bytes": 139,
+          "sha256": "a46f0b79bb2801e1d4adb2a94f5eb8e3d2b40b5130d51263e80699b25f3986ac"
+        },
+        "data/grid_schedule.csv": {
+          "size_bytes": 172,
+          "sha256": "9a90d0b3490d3ef7bca48f710586bdae10371d295cead7ac061e2d264f8d16a1"
+        },
+        "data/warp_tiles.csv": {
+          "size_bytes": 299,
+          "sha256": "a735ee2199314240dae073bde780004f1c2a7d168458ef3e6ba0efb58c616e47"
+        },
+        "combinations/strips.csv": {
+          "size_bytes": 204,
+          "sha256": "f91fa8b173b02292febcfa19180de7cf9357f7dc108b84e50f76f3075d248e0c"
+        },
+        "combinations/delayed_markers.csv": {
+          "size_bytes": 404,
+          "sha256": "11a32923537caaf643d565406d6c1a293f732e6914dc0057e816845167852a82"
+        },
+        "combinations/route_state.csv": {
+          "size_bytes": 158,
+          "sha256": "2b665bda534feccbcb55ac37aacae34bd8cf162765f336a11d819518ddcf6df5"
+        },
+        "devices/bench.elf": {
+          "size_bytes": 144096,
+          "sha256": "f19ed786d383af5d98b159fc2cce6cb3b0212c6d0f3bc72d975598ec63aeb3d5"
+        },
+        "cases/lot_alpha.inp": {
+          "size_bytes": 285,
+          "sha256": "1fa59069c8fa071e008863ec7f32fd1ec81dee2e116cf7a22a5ae29bf8b82aae"
+        },
+        "cases/lot_beta.inp": {
+          "size_bytes": 289,
+          "sha256": "4b6d36c05d051c7b5ce33a01e95e11b6245fa6d1ccb9f2ee32b47bfa5d11dd40"
+        },
+        "devices/cal_grid.elf": {
+          "size_bytes": 73008,
+          "sha256": "84064922a8d2d263765dd60c5c6bbc3c5843cc40e5800cefb75d6555bf0d726e"
+        },
+        "cases/grid_main.txt": {
+          "size_bytes": 85,
+          "sha256": "0fe8759bb34575f17b1108083ffa625f8ffa53d421241bbd7265cc83f7cac59a"
+        },
+        "cases/grid_spare.txt": {
+          "size_bytes": 86,
+          "sha256": "de2b1778126bc17034cfdceaeac4fe2d4376c18e16d6659b0122aca8d66abdbc"
+        }
+      },
+      "note": "Original inputs and device binaries are never modified; replay stdout/stderr and exit codes are archived under replay/."
+    }
