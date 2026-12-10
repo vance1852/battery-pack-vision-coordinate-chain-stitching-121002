@@ -6,3 +6,5 @@ add_test(NAME bench_2 COMMAND sh -c "exec \"$1\" < \"$2\"" _ "${CMAKE_CURRENT_SO
 add_executable(fixture_probe fixture_probe.cpp)
 target_compile_features(fixture_probe PRIVATE cxx_std_17)
 add_test(NAME tables COMMAND fixture_probe "${CMAKE_CURRENT_SOURCE_DIR}/data/teach_path_nominal.csv")
+add_test(NAME grid_1 COMMAND sh -c "exec \"$1\" < \"$2\"" _ "${CMAKE_CURRENT_SOURCE_DIR}/devices/cal_grid.elf" "${CMAKE_CURRENT_SOURCE_DIR}/cases/grid_main.txt")
+add_test(NAME grid_2 COMMAND sh -c "exec \"$1\" < \"$2\"" _ "${CMAKE_CURRENT_SOURCE_DIR}/devices/cal_grid.elf" "${CMAKE_CURRENT_SOURCE_DIR}/cases/grid_spare.txt")
